@@ -82,9 +82,11 @@
   };
 
   // Drawings under [hidden] wait; run them once they are shown.
-  // Only react when something was actually shown or hidden: a draw that re-sets `hidden`
-  // to the value it already had would otherwise redraw the page in an endless loop.
+  // Only react when something holding a drawing was actually shown. Re-setting `hidden` to the
+  // value it already had redrew the page in an endless loop, and showing a tooltip rebuilt the
+  // maps under the pointer, which made the tooltips vanish.
   new MutationObserver((ms) => {
-    if (ms.some((m) => m.attributeName === 'hidden' && (m.oldValue !== null) !== m.target.hasAttribute('hidden'))) schedule();
+    if (ms.some((m) => m.attributeName === 'hidden' && m.oldValue !== null && !m.target.hasAttribute('hidden')
+      && (m.target.dataset.draw || (m.target.querySelector && m.target.querySelector('[data-draw]'))))) schedule();
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
 })();

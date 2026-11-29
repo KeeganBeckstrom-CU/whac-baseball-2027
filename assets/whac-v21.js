@@ -58,14 +58,14 @@ const CSS=`
 .r3-hsdet{margin-top:8px}
 .r3-chip[hidden],.r3-map[hidden],.r3-line[hidden]{display:none!important}
 .r3-box>div{max-height:34rem;overflow:auto}
-.r3-tip{position:absolute;pointer-events:none;z-index:5;background:#fff;border:1px solid #223C81;box-shadow:0 3px 10px rgba(22,40,90,.25);padding:6px 8px;font-size:12px;line-height:1.35;max-width:19rem;font-family:var(--font-anthropic-sans,sans-serif)}
-.r3-tip[hidden]{display:none}
-.r3-tip .h{font-weight:700;color:#16285A;margin-bottom:3px;white-space:nowrap}
+.r3-tip{position:absolute;left:0;top:0;pointer-events:none;z-index:5;background:rgba(8,18,42,.96);color:#EEF2FA;border:1px solid rgba(255,255,255,.22);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.45);padding:8px 10px;font-size:12px;line-height:1.4;max-width:19rem;font-family:var(--font-anthropic-sans,sans-serif);opacity:0;visibility:hidden;transition:opacity .12s,transform .06s linear,visibility 0s .12s;will-change:transform}
+.r3-tip.on{opacity:1;visibility:visible;transition:opacity .12s,transform .06s linear,visibility 0s}
+.r3-tip .h{font-weight:700;color:#fff;margin-bottom:3px;white-space:nowrap}
 .r3-tip .r{display:grid;grid-template-columns:20px 10px minmax(0,1fr) auto;gap:5px;align-items:center;white-space:nowrap}
 .r3-tip .r img{height:15px;width:20px;object-fit:contain;display:block}
 .r3-tip .r i{display:block;width:10px;height:10px;border-radius:2px}
-.r3-tip .r b{text-align:right;color:#16285A}
-.r3-tip .x{margin-top:3px;color:#55607A;white-space:normal}
+.r3-tip .r b{text-align:right;color:#FFD54A}
+.r3-tip .x{margin-top:3px;color:#AEB9D3;white-space:normal}
 .r3-kvt{display:grid;grid-template-columns:20px 10px minmax(0,1fr) auto;gap:3px 6px;align-items:center;font-size:var(--cds-font-size-caption)}
 .r3-kvt img{height:15px;width:20px;object-fit:contain;display:block}
 .r3-kvt i{display:block;width:10px;height:10px;border-radius:2px}
@@ -242,7 +242,10 @@ const RAMP=['#FFFFFF','#B8C3E0','#5B76B8','#223C81','#0B1A40'];
 const ramp=(t)=>{const v=Math.max(0,Math.min(1,t))*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(v));return d3.interpolateRgb(RAMP[i],RAMP[i+1])(v-i);};
 const rOf=(n)=>5+2.6*Math.sqrt(n-1);
 const teamRows=(teams)=>{const A=TA();return Object.entries(teams||{}).sort((a,b)=>b[1]-a[1]||ORDER().indexOf(a[0])-ORDER().indexOf(b[0])).map(([k,v])=>{const src=logoSrc(k);return [src?el('img',{src,alt:''}):el('span'),el('i',{style:'background:'+tcol(k)}),el('span',{text:(A[k]||{}).team||k}),el('b',{text:String(v)})];});};
-const rtip=(box)=>{const t=el('div',{class:'r3-tip',hidden:''});box.append(t);return {show(head,teams,extra,x,y){t.replaceChildren(el('div',{class:'h',text:head}),...teamRows(teams).map((c)=>el('div',{class:'r'},...c)),...(extra?[el('div',{class:'x',text:extra})]:[]));t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(0,Math.min(box.clientWidth-w,x+12))+'px';t.style.top=Math.max(0,y-h-10<0?y+14:y-h-10)+'px';},hide(){t.hidden=true;}};};
+const rtip=(box)=>{const t=el('div',{class:'r3-tip'});box.append(t);let key='',hideT=null;
+  const place=(x,y)=>{const w=t.offsetWidth,h=t.offsetHeight;const L=Math.max(4,Math.min(box.clientWidth-w-4,x+14));const T=y-h-12<0?y+16:y-h-12;t.style.transform='translate('+Math.round(L)+'px,'+Math.round(Math.max(4,T))+'px)';};
+  return {show(head,teams,extra,x,y){clearTimeout(hideT);const k=head+'|'+(extra||'')+'|'+JSON.stringify(teams||{});if(k!==key){key=k;t.replaceChildren(el('div',{class:'h',text:head}),...teamRows(teams).map((c)=>el('div',{class:'r'},...c)),...(extra?[el('div',{class:'x',text:extra})]:[]));}t.classList.add('on');place(x,y);},
+    hide(){clearTimeout(hideT);hideT=setTimeout(()=>{t.classList.remove('on');key='';},120);}};};
 const hsLine=(o)=>{const hs=Object.entries(o.hs||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);return hs.length?'High schools: '+hs.map(([k,v])=>k+' '+v).join(', '):'';};
 draw('r3_map',(box)=>{const m=box.dataset.m;const sh=rows('w_rec_shapes'),dims=rows('w_rec_dims'),ps=players();box.replaceChildren();if(!sh||!dims||!ps)return;
   const D=dims.find((d)=>d.map===m);if(!D)return;const W0=D.w,H0=D.h;const T=townMap();const A=TA();

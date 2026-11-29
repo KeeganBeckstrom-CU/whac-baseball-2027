@@ -298,7 +298,7 @@
     </div>
   </header>
   <nav class="md-wnav" aria-label="WHAC page sections">
-    <button type="button" data-wgo="w-teams">Team pages</button><button type="button" data-wgo="w-stand">Standings</button><button type="button" data-wgo="w-leaders">Leaders</button><button type="button" data-wgo="w-post">Postseason</button><button type="button" data-wgo="w-h2h">Head to head</button><button type="button" data-wgo="w-cmp">Team stats</button><button type="button" data-wgo="w-hon">Honors</button><button type="button" data-wgo="w-caps">2027 teams</button><button type="button" data-wgo="w-ret">Returners</button><button type="button" data-wgo="w-ser">2027 series</button><button type="button" data-wgo="w-meth">Notes</button>
+    <button type="button" data-wgo="w-teams">Team pages</button><button type="button" data-wgo="w-stand">Standings</button><button type="button" data-wgo="w-leaders">Leaders</button><button type="button" data-wgo="w-post">Postseason</button><button type="button" data-wgo="w-cmp">Team stats</button><button type="button" data-wgo="w-hon">Honors</button><button type="button" data-wgo="w-caps">2027 teams</button><button type="button" data-wgo="w-ret">Returners</button><button type="button" data-wgo="w-ser">2027 series</button><button type="button" data-wgo="w-meth">Notes</button>
   </nav>
   <div class="md-tiles" data-draw="w_tiles" data-src="w_notes"></div>
 
@@ -336,12 +336,6 @@
     </div>
   </div>
 
-  <div class="md-card" id="w-h2h">
-    <h2 class="md-h">Head to head, 2026 WHAC regular season</h2>
-    <p class="md-cap" data-draw="wn" data-src="w_notes" data-id="h2h_cap">—</p>
-    <div class="md-scroll"><table class="md-table wgrid" data-draw="w_h2h" data-src="w_h2h w_h2h_cols"></table></div>
-  </div>
-
   <div class="md-card" id="w-cmp">
     <h2 class="md-h">Team stats, all 2026 games</h2>
     <p class="md-cap" data-draw="wn" data-src="w_notes" data-id="compare_cap">—</p>
@@ -358,7 +352,7 @@
   <div class="md-card" id="w-caps">
     <h2 class="md-h">The 10 teams for 2027</h2>
     <p class="md-cap" data-draw="wn" data-src="w_notes" data-id="teams_cap">—</p>
-    <div class="md-wcaps" data-draw="w_caps" data-src="w_teams"></div>
+    <div class="md-wcaps" data-draw="w_caps" data-src="w_teams w_teaminfo w_logos"></div>
   </div>
 
   <div class="md-card" id="w-ret">
