@@ -82,7 +82,9 @@
   };
 
   // Drawings under [hidden] wait; run them once they are shown.
+  // Only react when something was actually shown or hidden: a draw that re-sets `hidden`
+  // to the value it already had would otherwise redraw the page in an endless loop.
   new MutationObserver((ms) => {
-    if (ms.some((m) => m.type === 'attributes' && m.attributeName === 'hidden')) schedule();
-  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    if (ms.some((m) => m.attributeName === 'hidden' && (m.oldValue !== null) !== m.target.hasAttribute('hidden'))) schedule();
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
 })();
