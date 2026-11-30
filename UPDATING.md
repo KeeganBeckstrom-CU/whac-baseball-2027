@@ -49,3 +49,7 @@ Every run, even when nothing changed:
   `{"date": "YYYY-MM-DD", "team": "<team name or All>", "text": "<one plain sentence>", "url": "<source>"}`.
 - Validate: every file in `data/` still parses as JSON.
 - Commit with a message that lists what changed (or "No changes found") and push to `main`.
+
+## Compare stats (WHAC home)
+The Compare stats tool reads `data/w_allstats.json`. After changing any team's stat files, rebuild it with
+`python3 scripts/build_allstats.py` (it reads only files already in `data/`). New datasets must also be listed in `data/_datasets.json`.

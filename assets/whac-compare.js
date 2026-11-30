@@ -24,7 +24,7 @@
 .cx-team.on{opacity:1;border-color:var(--tc);background:color-mix(in srgb,var(--tc) 30%,transparent);color:#fff}
 .cx-team img{width:20px;height:16px;object-fit:contain}
 .cx-chart{display:flex;flex-direction:column;gap:5px}
-.cx-row{display:grid;grid-template-columns:2rem minmax(9rem,13rem) 1fr 4.5rem;gap:8px;align-items:center;font-size:14px}
+.cx-row{display:grid;grid-template-columns:2rem minmax(9rem,13rem) 1fr 8.5rem;gap:8px;align-items:center;font-size:14px}
 .cx-row .rk{font-family:var(--serif);font-weight:700;color:#AEB9D3;text-align:right}
 .cx-row .nm{display:flex;align-items:center;gap:8px;min-width:0;appearance:none;background:none;border:0;padding:0;font:inherit;color:#EEF2FA;cursor:pointer;text-align:left}
 .cx-row .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -41,47 +41,32 @@
 .cx-foot .k::before{content:'';display:inline-block;width:14px;height:0;border-top:2px dashed #FFD54A;margin-right:6px;vertical-align:3px}
 .cx-note{font-size:12px;color:#AEB9D3;margin-top:6px}
 .cx-all{margin-top:14px}
+.cx-q{width:100%;box-sizing:border-box;font:inherit;font-size:14px;color:#EEF2FA;background:#0B1430;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:8px 10px;margin-bottom:6px}
+.cx-q::placeholder{color:#8E9AB8}
+.cx-hits{font-size:12px;color:#FFE7A0;margin:-2px 0 6px}
+.cx-row .v{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.cx-row .v .smp{font-size:10.5px;font-weight:400;color:#AEB9D3;white-space:nowrap}
+.cx-row .v .smp.lo{color:#FF9B9B}
 .cx-all summary{cursor:pointer;font-weight:700;font-size:13px;color:#C9D4EE}
 html.phone .cx-ctl{grid-template-columns:1fr}
-html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem;font-size:13px;gap:6px}
+html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 5.6rem;font-size:13px;gap:6px}
 `}));
 
-  // ---- the stat list: team stats, advanced numbers, records and close games ----
-  const LEAGUE_COL = { 'Madonna': 'madonna', 'Cleary': 'cleary', 'Aquinas': 'aquinas', 'Cornerstone': 'cornerstone', 'Indiana Tech': 'indiana_tech', 'Northwestern Ohio': 'northwestern_ohio', 'Michigan-Dearborn': 'michigan_dearborn', 'Lawrence Tech': 'lawrence_tech', 'Defiance': 'defiance', 'Rochester Christian': 'rochester_christian' };
-  const num = (v) => { if (v === null || v === undefined || v === '' || v === '—') return NaN; const n = parseFloat(String(v).replace('%', '').replace('+', '')); return Number.isFinite(n) ? n : NaN; };
-  const rec = (txt) => { const m = /^(\d+)-(\d+)/.exec(String(txt || '')); return m ? { w: +m[1], l: +m[2] } : null; };
-  const pctOf = (txt) => { const r = rec(txt); return r && r.w + r.l ? r.w / (r.w + r.l) : NaN; };
-  const f3 = (x) => (x >= 1 ? x.toFixed(3) : x.toFixed(3).replace(/^0/, ''));
-  const LOW = new Set(['era', 'whip', 'free9', 'fip', 'hr9', 'krate_h', 'ra', 'ra_g', 'sho_vs']);
+  // ---- the stat list: every team stat the site can work out (data/w_allstats.json, built by scripts/build_allstats.py) ----
+  const f3 = (x) => (Math.abs(x) >= 1 ? x.toFixed(3) : x.toFixed(3).replace(/^(-?)0/, '$1'));
+  const FMT = { avg: f3, '2': (x) => x.toFixed(2), '1': (x) => x.toFixed(1), pct: (x) => (100 * x).toFixed(1) + '%', int: (x) => String(Math.round(x)) };
   const stats = () => {
-    const C = rowsOf('w_compare') || [], CC = rowsOf('w_compare_cols') || [], L = rowsOf('league') || [], PY = rowsOf('w_pyth') || [], CL = rowsOf('w_close') || [], ST = rowsOf('w_standings') || [];
-    const out = [];
-    const add = (group, id, label, get, show, note) => out.push({ group, id, label, get, show: show || ((v) => String(v)), note });
-    // team stats (all 12 teams)
-    const byT = (rows) => { const m = {}; rows.forEach((r) => { m[r.team] = r; }); return m; };
-    const cm = byT(C);
-    const HIT = new Set(['rg', 'avg', 'obp', 'slg', 'ops', 'hrg', 'sbg']);
-    CC.forEach((c) => add(HIT.has(c.id) ? 'Hitting' : c.id === 'fld' ? 'Fielding' : 'Pitching', c.id, c.label, (t) => num(cm[t] && cm[t][c.id]), (v, t) => (cm[t] && cm[t][c.id]) || '—'));
-    // advanced numbers from the stacks-up table (10 current WHAC teams)
-    const extra = { 'wOBA': ['woba', 'Hitting'], 'Walk rate': ['bbrate', 'Hitting'], 'Strikeout rate': ['krate_h', 'Hitting'], 'FIP': ['fip', 'Pitching'], 'Homers per 9': ['hr9', 'Pitching'] };
-    L.forEach((r) => { const x = extra[r.metric]; if (!x) return; add(x[1], x[0], r.metric, (t) => num(r[LEAGUE_COL[t]]), (v, t) => r[LEAGUE_COL[t]] || '—', 'Not listed for Siena Heights or Lourdes.'); });
-    // records and runs
-    const st = byT(ST), py = byT(PY), cl = byT(CL);
-    add('Record', 'wpct', 'Overall win %', (t) => pctOf(st[t] && st[t].overall), (v, t) => f3(v) + ' (' + st[t].overall + ')');
-    add('Record', 'cpct', 'WHAC win %', (t) => pctOf(st[t] && st[t].conf), (v, t) => f3(v) + ' (' + st[t].conf + ')');
-    add('Record', 'rs_g', 'Runs scored per game', (t) => py[t] && py[t].g ? py[t].rs / py[t].g : NaN, (v) => v.toFixed(2));
-    add('Record', 'ra_g', 'Runs allowed per game', (t) => py[t] && py[t].g ? py[t].ra / py[t].g : NaN, (v) => v.toFixed(2));
-    add('Record', 'diff', 'Run differential', (t) => py[t] ? py[t].diff : NaN, (v) => (v > 0 ? '+' : '') + v);
-    add('Record', 'dpg', 'Run differential per game', (t) => py[t] ? py[t].dpg : NaN, (v) => (v > 0 ? '+' : '') + v.toFixed(2));
-    add('Record', 'pyw', 'Expected wins (runs scored and allowed)', (t) => py[t] ? py[t].pyth_w : NaN, (v) => v.toFixed(1));
-    add('Record', 'delta', 'Wins above expected', (t) => py[t] ? py[t].w - py[t].pyth_w : NaN, (v) => (v > 0 ? '+' : '') + v.toFixed(1), 'Actual wins minus expected wins.');
-    add('Close games', 'one', 'One-run games win %', (t) => cl[t] && cl[t].one_n ? cl[t].one_w / cl[t].one_n : NaN, (v, t) => f3(v) + ' (' + cl[t].one + ')');
-    add('Close games', 'big', 'Games decided by 5+ win %', (t) => cl[t] && cl[t].big_n ? cl[t].big_w / cl[t].big_n : NaN, (v, t) => f3(v) + ' (' + cl[t].big + ')');
-    add('Close games', 'sho_for', 'Shutouts thrown', (t) => cl[t] ? num(cl[t].sho_for) : NaN, (v) => String(v));
-    add('Close games', 'sho_vs', 'Times shut out', (t) => cl[t] ? num(cl[t].sho_vs) : NaN, (v) => String(v));
-    add('Close games', 'come', 'Comeback wins', (t) => cl[t] ? num(cl[t].come) : NaN, (v) => String(v), 'Wins after trailing at the end of an inning; Siena Heights and Lourdes inning lines are not in this data.');
-    return out;
+    const A = rowsOf('w_allstats');
+    if (!A || !A.stats) return [];
+    return A.stats.map((s) => ({
+      ...s,
+      get: (t) => { const x = A.values[t] && A.values[t][s.id]; return x ? x.v : NaN; },
+      sample: (t) => { const x = A.values[t] && A.values[t][s.id]; return x && x.n !== undefined ? x : null; },
+      show: (v) => (s.id === 'r_diff' || s.id === 'r_dpg' || s.id === 'r_luck' ? (v > 0 ? '+' : '') : '') + (FMT[s.fmt] || String)(v),
+    }));
   };
+  const isLow = (s) => !!s.low;
+  const UNIT = (s) => (/^(r_one|r_big)$/.test(s.id) ? 'games' : /^r_(home|away|neut|wpct|cpct)$/.test(s.id) ? 'games' : s.id === 'r_bigi' ? 'games' : s.id === 'h_sbp' ? 'attempts' : /pull|cent|oppo/.test(s.id) ? 'balls in play' : s.id === 'h_kl' || s.id === 'p_kl' ? 'strikeouts' : 'PA');
 
   // ---- which teams: quick sets plus click any team ----
   const SETS = [
@@ -93,8 +78,8 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
     ['bottom', 'Bottom half'],
     ['custom', 'My picks'],
   ];
-  const V = { stat: 'ops', set: 'all', picks: null };
-  try { const s = JSON.parse(localStorage.getItem('whac-compare') || 'null'); if (s) Object.assign(V, s); } catch (e) {}
+  const V = { stat: 'h_ops', set: 'all', picks: null, q: '' };
+  try { const s = JSON.parse(localStorage.getItem('whac-compare') || 'null'); if (s) Object.assign(V, s, { q: '' }); } catch (e) {}
   const save = () => { try { localStorage.setItem('whac-compare', JSON.stringify(V)); } catch (e) {} };
   const teamsIn = (set, all) => {
     const ST = rowsOf('w_standings') || [], TO = rowsOf('w_tourney') || [], NA = rowsOf('w_naia') || [];
@@ -108,7 +93,8 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
 
   draw('w_cmp2', (box) => {
     const C = rowsOf('w_compare'), INFO = rowsOf('w_teaminfo'), LOGOS = rowsOf('w_logos');
-    if (!C || !INFO) { box.textContent = '—'; return; }
+    if (!C || !INFO || !rowsOf('w_allstats')) { box.textContent = '—'; return; }
+    const keepFocus = document.activeElement && document.activeElement.classList.contains('cx-q');
     const all = C.map((r) => r.team);
     const info = {}; INFO.forEach((r) => { info[r.team] = r; });
     const logo = {}; (LOGOS || []).forEach((r) => { logo[r.id] = r.src; });
@@ -116,12 +102,22 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
     const stat = S.find((s) => s.id === V.stat) || S[0];
     const shown = new Set(teamsIn(V.set, all));
     // controls
-    const sel = el('select', { 'aria-label': 'Stat to compare', onchange: (e) => { V.stat = e.target.value; save(); draw('w_cmp2'); } });
-    [...new Set(S.map((s) => s.group))].forEach((g) => {
+    // search: every word must appear in the stat's name or group ("first pitch avg", "two strike", "era")
+    const words = V.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const alias = (x) => (x.label + ' ' + x.group + ' ' + x.id.replace(/_/g, ' ')).toLowerCase().replace(/batting average/g, 'batting average avg').replace(/on-base/g, 'on-base obp').replace(/strikeout/g, 'strikeout k so').replace(/walk/g, 'walk bb');
+    const match = S.filter((x) => words.every((w) => alias(x).includes(w)));
+    const sel = el('select', { 'aria-label': 'Stat to compare', size: null, onchange: (e) => { V.stat = e.target.value; save(); draw('w_cmp2'); } });
+    const pool = match.length ? match : S;
+    if (words.length && match.length && !match.some((x) => x.id === stat.id)) { V.stat = match[0].id; save(); return draw('w_cmp2'); }
+    [...new Set(pool.map((x) => x.group))].forEach((g) => {
       const og = el('optgroup', { label: g });
-      S.filter((s) => s.group === g).forEach((s) => { const o = el('option', { value: s.id, text: s.label + (LOW.has(s.id) ? ' (lower is better)' : '') }); if (s.id === stat.id) o.selected = true; og.append(o); });
+      pool.filter((x) => x.group === g).forEach((x) => { const o = el('option', { value: x.id, text: x.label + (x.partial ? ' · partial' : '') + (isLow(x) ? ' (lower is better)' : '') }); if (x.id === stat.id) o.selected = true; og.append(o); });
       sel.append(og);
     });
+    const q = el('input', { type: 'search', class: 'cx-q', placeholder: 'Search ' + S.length + ' stats: first pitch, two strikes, ERA, pull…', value: V.q, 'aria-label': 'Search stats' });
+    q.addEventListener('input', () => { V.q = q.value; draw('w_cmp2'); });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { V.q = ''; draw('w_cmp2'); } });
+    const hits = words.length ? el('div', { class: 'cx-hits', text: match.length ? match.length + ' match' + (match.length === 1 ? '' : 'es') + ' — pick one below' : 'No stat matches "' + V.q + '"; showing all.' }) : null;
     const sets = el('div', { class: 'cx-sets', role: 'group', 'aria-label': 'Which teams' }, ...SETS.map(([k, t]) => el('button', {
       type: 'button', class: V.set === k ? 'on' : '', text: t,
       onclick: () => { if (k === 'custom' && !V.picks) V.picks = [...shown]; V.set = k; save(); draw('w_cmp2'); },
@@ -136,7 +132,7 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
     }));
     // values, ranks
     const vals = all.map((t) => ({ t, v: stat.get(t) })).filter((x) => Number.isFinite(x.v));
-    const low = LOW.has(stat.id);
+    const low = isLow(stat);
     const better = (a, b) => (low ? a.v - b.v : b.v - a.v);
     const rankAll = {}; vals.slice().sort(better).forEach((x, i, arr) => { rankAll[x.t] = i && arr[i - 1].v === x.v ? rankAll[arr[i - 1].t] : i + 1; });
     const list = vals.filter((x) => shown.has(x.t)).sort(better);
@@ -152,14 +148,23 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
         el('span', { class: 'rk', text: String(list.findIndex((y) => y.v === x.v) + 1) }),
         el('button', { type: 'button', class: 'nm md-wlink', 'data-tid': I.tid, title: 'Open the ' + x.t + ' page' }, logo[I.logo] ? el('img', { src: logo[I.logo], alt: '' }) : null, el('span', { text: x.t })),
         (() => { const tr = el('div', { class: 'track' }); const f = el('div', { class: 'fill' }); f.style.width = Math.max(1.5, pos(x.v)) + '%'; tr.append(f); if (list.length > 1) { const a = el('div', { class: 'avg', title: 'Average of the teams shown' }); a.style.left = pos(avgShown) + '%'; tr.append(a); } return tr; })(),
-        el('span', { class: 'v', title: 'WHAC rank ' + rankAll[x.t] + ' of ' + vals.length }, stat.show(x.v, x.t), el('span', { class: 'wr', text: '#' + rankAll[x.t] })));
+        el('span', { class: 'v', title: 'WHAC rank ' + rankAll[x.t] + ' of ' + vals.length }, el('span', {}, stat.show(x.v, x.t), el('span', { class: 'wr', text: '#' + rankAll[x.t] })),
+          (() => {
+            const sm = stat.sample(x.t); if (!sm) return null;
+            const n = sm.n.toLocaleString('en-US'), u = UNIT(stat);
+            if (stat.partial) {
+              const cov = sm.cov !== undefined ? sm.cov : sm.of ? sm.n / sm.of : null;
+              return el('span', { class: 'smp' + (cov !== null && cov < 0.5 ? ' lo' : ''), title: 'Based on ' + n + ' ' + u + (cov !== null ? '; the data behind it covers ' + Math.round(100 * cov) + '% of the season' : ''), text: n + ' ' + u + (cov !== null ? ' · ' + Math.round(100 * cov) + '% tracked' : '') });
+            }
+            return el('span', { class: 'smp', text: sm.of ? n + ' of ' + sm.of.toLocaleString('en-US') + ' ' + u : n + ' ' + u });
+          })()));
       r.style.setProperty('--tc', I.color || '#223C81');
       return r;
     });
-    const fmtAvg = (v) => (Math.abs(v) < 1 && /avg|obp|slg|ops|woba|fld|pct|one|big/.test(stat.id) ? f3(v) : (Math.round(v * 100) / 100).toString());
+    const fmtAvg = (v) => stat.show(v);
     box.replaceChildren(
       el('div', { class: 'cx-ctl' },
-        el('div', {}, el('label', { text: 'Stat' }), sel),
+        el('div', {}, el('label', { text: 'Stat' }), q, hits, sel),
         el('div', {}, el('label', { text: 'Teams' }), sets),
         chips),
       list.length ? el('div', { class: 'cx-chart', role: 'list' }, ...rows) : el('p', { class: 'cx-note', text: 'No teams picked. Tap a team above to add it.' }),
@@ -167,6 +172,8 @@ html.phone .cx-row{grid-template-columns:1.4rem minmax(6.5rem,8.5rem) 1fr 3.6rem
         el('span', { class: 'k' }, 'Average of the ' + list.length + ' shown: ', el('b', { text: list.length ? fmtAvg(avgShown) : '—' })),
         el('span', {}, 'All ' + vals.length + ' teams: ', el('b', { text: fmtAvg(avgAll) })),
         el('span', { text: (low ? 'Lower is better. ' : 'Higher is better. ') + 'The small # is the rank among all ' + vals.length + ' teams.' })),
-      ...(missing.length || stat.note ? [el('p', { class: 'cx-note', text: [missing.length && !stat.note ? 'No number for ' + missing.join(', ') + '.' : '', stat.note || ''].filter(Boolean).join(' ') })] : []));
+      stat.partial ? el('p', { class: 'cx-note', text: 'Partial stat: under each number is how many plate appearances it is based on, and how much of that team\'s season has this kind of data (red under 50%).' }) : null,
+      ...(missing.length || stat.note ? [el('p', { class: 'cx-note', text: [missing.length ? 'No number for ' + missing.join(', ') + '.' : '', stat.note || ''].filter(Boolean).join(' ') })] : []));
+    if (keepFocus) { const qq = box.querySelector('.cx-q'); if (qq) { qq.focus(); qq.setSelectionRange(qq.value.length, qq.value.length); } }
   });
 })();

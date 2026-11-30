@@ -1302,5 +1302,13 @@
 "rc_lr_split": {
 "title": "Rochester Christian left/right splits",
 "description": "Rochester Christian hitters vs left- and right-handed pitchers and pitchers vs left- and right-handed batters, from 2026 play-by-play; hands from rosters, bios and public player profiles (partial)."
+},
+"w_allstats": {
+"title": "Every WHAC team stat",
+"description": "Team-level stats for the 2026 WHAC teams, built by scripts/build_allstats.py, with sample sizes for partial stats."
+},
+"outliers": {
+"title": "Coach notes shared on the site",
+"description": "Notes about major outliers that every visitor sees (team, player, game, text)."
 }
 }
