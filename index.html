@@ -66,7 +66,7 @@ html{padding-top:env(safe-area-inset-top)}
     document.body.appendChild(el);
   }
   // run in this order: site additions, phone view, then the organizer
-  for (const src of ['assets/site.js', 'assets/phone.js', 'assets/organize.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js', 'assets/team-extras.js']) {
+  for (const src of ['assets/site.js', 'assets/phone.js', 'assets/organize.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js', 'assets/team-extras.js', 'assets/whac-compare.js']) {
     const s = document.createElement('script');
     s.src = src;
     s.async = false;

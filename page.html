@@ -298,7 +298,7 @@
     </div>
   </header>
   <nav class="md-wnav" aria-label="WHAC page sections">
-    <button type="button" data-wgo="w-teams">Team pages</button><button type="button" data-wgo="w-stand">Standings</button><button type="button" data-wgo="w-leaders">Leaders</button><button type="button" data-wgo="w-post">Postseason</button><button type="button" data-wgo="w-cmp">Team stats</button><button type="button" data-wgo="w-hon">Honors</button><button type="button" data-wgo="w-caps">2027 teams</button><button type="button" data-wgo="w-ret">Returners</button><button type="button" data-wgo="w-ser">2027 series</button><button type="button" data-wgo="w-meth">Notes</button>
+    <button type="button" data-wgo="w-teams">Team pages</button><button type="button" data-wgo="w-stand">Standings</button><button type="button" data-wgo="w-leaders">Leaders</button><button type="button" data-wgo="w-post">Postseason</button><button type="button" data-wgo="w-cmp">Compare stats</button><button type="button" data-wgo="w-hon">Honors</button><button type="button" data-wgo="w-caps">2027 teams</button><button type="button" data-wgo="w-ret">Returners</button><button type="button" data-wgo="w-ser">2027 series</button><button type="button" data-wgo="w-meth">Notes</button>
   </nav>
   <div class="md-tiles" data-draw="w_tiles" data-src="w_notes"></div>
 
@@ -337,9 +337,13 @@
   </div>
 
   <div class="md-card" id="w-cmp">
-    <h2 class="md-h">Team stats, all 2026 games</h2>
-    <p class="md-cap" data-draw="wn" data-src="w_notes" data-id="compare_cap">—</p>
-    <div class="md-scroll"><table class="md-table wgrid" data-draw="w_cmp" data-src="w_compare w_compare_cols"></table></div>
+    <h2 class="md-h">Compare teams on any stat</h2>
+    <p class="md-cap">Pick a stat, then pick which teams to see: everyone, the WHAC Tournament field, the top half, or tap teams to build your own group. All 2026 games.</p>
+    <div data-draw="w_cmp2" data-src="w_compare w_compare_cols w_teaminfo w_logos league w_pyth w_close w_standings w_tourney w_naia">—</div>
+    <details class="cx-all"><summary>Every team stat as one table</summary>
+      <p class="md-cap" data-draw="wn" data-src="w_notes" data-id="compare_cap">—</p>
+      <div class="md-scroll"><table class="md-table wgrid" data-draw="w_cmp" data-src="w_compare w_compare_cols"></table></div>
+    </details>
   </div>
 
   <div class="md-card" id="w-hon">

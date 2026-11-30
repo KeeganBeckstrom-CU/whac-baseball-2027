@@ -54,6 +54,7 @@
 .md-card.og-shut>.md-h{margin-bottom:0;border-bottom:0;padding-bottom:0}
 html.phone .og-nav .md-tabs{position:static;box-shadow:none}
 html.phone #filter-bar{position:static!important}
+html .md.mod #filter-bar{background:var(--m-th,#08122A)!important;box-shadow:0 6px 10px rgba(0,0,0,.35)}
 .og-wsecs{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 html.phone .og-wsecs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 html.phone .og-wsecs::-webkit-scrollbar{display:none}
@@ -268,7 +269,7 @@ html.phone .og-cap dt{padding-top:4px}
   try { folded = JSON.parse(store.get(FKEY) || 'null'); } catch (e) { folded = null; }
   if (!folded || typeof folded !== 'object') folded = {};
   // on the WHAC home, sections built around a table start closed (the team grid stays open)
-  const tableCard = (c) => !!(c.closest('#whac') && c.id !== 'w-teams' && c.querySelector('table') && !c.querySelector('svg, [class*="chart"]'));
+  const tableCard = (c) => !!(c.closest('#whac') && c.id !== 'w-teams' && c.id !== 'w-cmp' && c.querySelector('table') && !c.querySelector('svg, [class*="chart"]'));
   const isShut = (id, c) => (id in folded ? folded[id] : DEFAULT_SHUT.includes(id) || tableCard(c));
   const foldCards = () => {
     root.querySelectorAll('.md-card').forEach((c) => {

@@ -502,7 +502,7 @@ table.en-grid .dot.no{background:#FF6E6E}
 
 /* ---------- 5. How much of each partial stat we have ----------
    A meter under each Partial section: the share and the raw volume (e.g. 71% · 1,920 of 2,690 PA).
-   The left/right tables drop the "hand not found" row and show what share of PAs the hand is known
+   The left/right tables keep the "hand not found" row and show what share of PAs the hand is known
    for, with a warning when the unknowns could swing the split. */
 (function () {
   if (typeof draw !== 'function' || typeof rowsOf !== 'function') return;
@@ -568,13 +568,13 @@ table.en-grid .dot.no{background:#FF6E6E}
     box.replaceChildren(...out);
   });
 
-  // Left/right: known-hand meter per selected player, L/R rows only, and a warning when unknowns could swing it
+  // Left/right: known-hand meter per selected player, L / R / unknown rows, and a warning when unknowns could swing it
   const lrDraw = (side, key) => (tb) => {
     const o = typeof lrSum === 'function' ? lrSum(side, state[key]) : null;
     const meterBox = tb.closest('.md-splitbox') && tb.closest('.md-splitbox').querySelector('.tx-cov[data-lr]');
     if (!o) { tb.replaceChildren(); if (meterBox) meterBox.replaceChildren(); return; }
     const L = o.L.pa, R = o.R.pa, U = o.U.pa, T = L + R + U;
-    fill(tb, [lrRow(LRLAB[side][0], o.L), lrRow(LRLAB[side][1], o.R)].filter((r) => r.pa > 0), SPLITCOLS, 'split');
+    fill(tb, [lrRow(LRLAB[side][0], o.L), lrRow(LRLAB[side][1], o.R), lrRow(LRLAB[side][2], o.U)].filter((r) => r.pa > 0), SPLITCOLS, 'split');
     if (!meterBox) return;
     const pct = T ? Math.round((100 * (L + R)) / T) : 0;
     const w = (n) => (T ? (100 * n) / T : 0).toFixed(1) + '%';

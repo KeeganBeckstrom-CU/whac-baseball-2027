@@ -84,7 +84,7 @@ const openCard=(tid,key)=>{if(!tid||!TEAMS.some((x)=>x.id===tid))return false;se
 /* ---------- DOM: header search, nav, new sections ---------- */
 const band=$('.md-wbandtext',W);
 if(band&&!$('.w2-search',band)){const box=el('div',{class:'w2-search'},el('input',{type:'search',id:'w2q',placeholder:'Search any 2026 WHAC player or team','aria-label':'Search players and teams',autocomplete:'off'}),el('div',{class:'w2-res',id:'w2res',hidden:''}));band.append(box);}
-const NAV=[['w-teams','Team pages'],['w-stand','Standings'],['w-leaders','Leaders'],['w-field','All-WHAC'],['w-post','Postseason'],['w-cmp','Team stats'],['w-vs','Compare'],['w-pyth','Runs and wins'],['w-close','Close games'],['w-hon','Awards'],['w-caps','2027 teams'],['w-retbar','Returning'],['w-ret','Returners'],['w-cal','2027 calendar'],['w-watch','2027 tracker'],['w-meth','Notes']];
+const NAV=[['w-teams','Team pages'],['w-stand','Standings'],['w-leaders','Leaders'],['w-field','All-WHAC'],['w-post','Postseason'],['w-cmp','Compare stats'],['w-vs','Two teams'],['w-pyth','Runs and wins'],['w-close','Close games'],['w-hon','Awards'],['w-caps','2027 teams'],['w-retbar','Returning'],['w-ret','Returners'],['w-cal','2027 calendar'],['w-watch','2027 tracker'],['w-meth','Notes']];
 const nav=$('.md-wnav',W);
 if(nav){nav.replaceChildren(...NAV.map(([id,t])=>el('button',{type:'button','data-wgo':id,text:t,onclick:()=>{const x=document.getElementById(id);if(x&&x.scrollIntoView)x.scrollIntoView({behavior:'smooth',block:'start'});}})));}
 const after=(refId,node)=>{const r=document.getElementById(refId);if(r&&!document.getElementById(node.id))r.after(node);};
