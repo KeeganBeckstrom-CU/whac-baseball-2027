@@ -1,0 +1,27 @@
+name: Check for updates
+# Runs only when someone taps "Run workflow" (the site's Check for updates button opens this page). No schedule.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: whac-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every watched page
+        run: node scripts/check_watch.mjs
+      - name: Save the results
+        run: |
+          git config user.name "WHAC check"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/watch_check.json data/watch_state.json
+          git diff --cached --quiet || git commit -m "Check for updates $(date -u +%F)"
+          git push

@@ -1310,5 +1310,9 @@
 "outliers": {
 "title": "Coach notes shared on the site",
 "description": "Notes about major outliers that every visitor sees (team, player, game, text)."
+},
+"watch_check": {
+"title": "Last update check",
+"description": "Result of the last Check for updates run (scripts/check_watch.mjs): which watched team pages changed since the check before."
 }
 }
