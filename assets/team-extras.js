@@ -80,6 +80,12 @@
 .tx-notes .hd b{font-family:var(--serif);font-size:16px;color:#FFE7A0}
 .tx-notes .hd .c{font-size:12px;color:#C9D4EE}
 .tx-notes .hd .c{margin-right:auto}
+.tx-notes button.a.on{background:rgba(84,200,130,.18);border-color:rgba(84,200,130,.6);color:#BFF0D0}
+.tx-notes .tx-sign{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(0,0,0,.18);font-size:13.5px;color:#EEF2FA}
+.tx-notes .tx-sign p{margin:0}
+.tx-notes .tx-sign input{font:inherit;font-size:13.5px;color:#EEF2FA;background:#0B1430;border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:6px 8px;max-width:22rem}
+.tx-notes .tx-sign .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tx-notes .tx-sign small,.tx-notes .tx-msg{color:#AEB9D3;font-size:12px}
 .tx-notes button.a{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;border:1px solid rgba(255,213,74,.55);background:transparent;color:#FFE7A0}
 .tx-notes button.a:hover{background:rgba(255,213,74,.12)}
 .tx-notes ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -251,6 +257,23 @@ html.phone .tx-pos-sum{grid-template-columns:1fr 1fr}
   });
 
   /* ---------- 3. Coach notes: major outliers ---------- */
+  // Coaches sign in with their Cleary PDP login (same Supabase project as the JUCO site and the
+  // Cleary pitching app). Notes then save to the whac_notes table (supabase/whac_notes.sql) and every
+  // coach sees them. Signed out, notes save on this device only.
+  const SB_URL = 'https://bxnxbyulbjnlkydcmppn.supabase.co', SB_KEY = 'sb_publishable_8H49HwXFPXTBM4KvjLSGGg_J0J2ZhGI';
+  const CLOUD = { sb: null, user: null, name: '', on: false, err: '', notes: [] };
+  try { if (window.supabase && window.supabase.createClient) CLOUD.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'whac-2027-auth' } }); } catch (e) { CLOUD.sb = null; }
+  const cloudLoad = async () => {
+    const sb = CLOUD.sb;
+    if (!sb || !CLOUD.user) { CLOUD.on = false; return; }
+    const pr = await sb.from('profiles').select('id,full_name,role').eq('id', CLOUD.user.id).maybeSingle();
+    const p = (pr && pr.data) || {};
+    CLOUD.name = p.full_name || CLOUD.user.email || 'Coach';
+    if (p.role !== 'coach') { CLOUD.on = false; CLOUD.err = "This account isn't a coach account, so shared notes are off."; return; }
+    const r = await sb.from('whac_notes').select('id,team,player,game,body,created_name,created_at').order('created_at', { ascending: true });
+    if (r.error) { CLOUD.on = false; CLOUD.err = "The shared notes table isn't set up yet (run supabase/whac_notes.sql)."; return; }
+    CLOUD.notes = r.data || []; CLOUD.on = true; CLOUD.err = '';
+  };
   const NKEY = 'whac-coach-notes';
   const local = () => store.get(NKEY) || [];
   const notesHost = () => {
@@ -262,55 +285,215 @@ html.phone .tx-pos-sum{grid-template-columns:1fr 1fr}
     anchor.before(host);
     return host;
   };
-  let formOpen = false;
+  let formOpen = false, signOpen = false, signMsg = '';
+  const day = (iso) => { const d = iso ? new Date(iso) : new Date(); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+  const signPanel = () => {
+    if (!CLOUD.sb) return el('p', { class: 'tx-msg', text: "Couldn't load the sign-in library. Check your connection and reload." });
+    if (CLOUD.user) {
+      const n = local().length;
+      return el('div', { class: 'tx-sign' },
+        el('p', {}, el('strong', { text: CLOUD.name || CLOUD.user.email }), ' — ', CLOUD.on ? 'notes are shared with every Cleary coach.' : (CLOUD.err || 'Loading…')),
+        CLOUD.on && n ? el('p', {}, n + (n === 1 ? ' note' : ' notes') + ' saved only on this device. ',
+          el('button', { type: 'button', class: 'a', text: 'Upload them', onclick: async () => {
+            const rows = local().map((x) => ({ team: x.team, player: x.player || '', game: x.game || '', body: x.text, created_name: x.by || CLOUD.name }));
+            const r = await CLOUD.sb.from('whac_notes').insert(rows);
+            if (r.error) { signMsg = 'Upload failed: ' + r.error.message; } else { store.set(NKEY, []); await cloudLoad(); signMsg = 'Uploaded.'; }
+            renderNotes();
+          } })) : null,
+        signMsg ? el('p', { class: 'tx-msg', text: signMsg }) : null,
+        el('div', { class: 'row' }, el('button', { type: 'button', class: 'a', text: 'Sign out', onclick: () => CLOUD.sb.auth.signOut() }),
+          el('button', { type: 'button', class: 'a', text: 'Close', onclick: () => { signOpen = false; signMsg = ''; renderNotes(); } })));
+    }
+    const em = el('input', { type: 'email', placeholder: 'Email', autocomplete: 'username', 'aria-label': 'Email' });
+    const pw = el('input', { type: 'password', placeholder: 'Password', autocomplete: 'current-password', 'aria-label': 'Password' });
+    const msg = el('small', { text: signMsg || 'Use your Cleary PDP login.' });
+    return el('form', { class: 'tx-sign', onsubmit: async (e) => {
+      e.preventDefault(); msg.textContent = 'Signing in…';
+      const r = await CLOUD.sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+      if (r.error) { msg.textContent = r.error.message; signMsg = r.error.message; }
+    } }, em, pw, el('div', { class: 'row' }, el('button', { type: 'submit', class: 'a', text: 'Sign in' }),
+      el('button', { type: 'button', class: 'a', text: 'Cancel', onclick: () => { signOpen = false; signMsg = ''; renderNotes(); } }), msg));
+  };
   const renderNotes = () => {
     const host = notesHost();
     if (!host) return;
+    if (host.contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return; // don't wipe what someone is typing
     const team = TM().id;
-    const shared = (rowsOf('outliers') || []).filter((n) => n.team === team);
-    const mine = local().filter((n) => n.team === team);
-    const all = [...shared.map((n) => ({ ...n, shared: true })), ...mine];
+    const fixed = (rowsOf('outliers') || []).filter((n) => n.team === team).map((n) => ({ ...n, kind: 'site' }));
+    const cloud = CLOUD.on ? CLOUD.notes.filter((n) => n.team === team).map((n) => ({ id: n.id, player: n.player, game: n.game, text: n.body, by: n.created_name, date: day(n.created_at), kind: 'cloud' })) : [];
+    const mine = local().filter((n) => n.team === team).map((n) => ({ ...n, kind: 'local' }));
+    const all = [...fixed, ...cloud, ...mine];
     const R = rowsOf('roster') || [], S = rowsOf('schedule') || [];
     const list = el('ul', {}, ...all.map((n) => el('li', {},
       el('span', { class: 'w', text: [n.player ? short(n.player) : '', n.game || ''].filter(Boolean).join(' · ') || 'Team' }),
-      el('span', { class: 't' }, n.text, n.by || n.date ? el('span', { class: 'by', text: ' — ' + [n.by, n.date].filter(Boolean).join(', ') }) : null),
-      n.shared ? null : el('button', { type: 'button', class: 'x', title: 'Delete this note', text: 'Delete', onclick: () => {
-        store.set(NKEY, local().filter((m) => m.id !== n.id)); renderNotes();
+      el('span', { class: 't' }, n.text, el('span', { class: 'by', text: ' — ' + [n.by, n.date, n.kind === 'local' && CLOUD.on ? 'this device only' : ''].filter(Boolean).join(', ') })),
+      n.kind === 'site' ? null : el('button', { type: 'button', class: 'x', title: 'Delete this note', text: 'Delete', onclick: async () => {
+        if (n.kind === 'cloud') {
+          if (!window.confirm('Delete this note for every coach?')) return;
+          const r = await CLOUD.sb.from('whac_notes').delete().eq('id', n.id);
+          if (r.error) { window.alert("Couldn't delete: " + r.error.message); return; }
+          CLOUD.notes = CLOUD.notes.filter((m) => m.id !== n.id);
+        } else store.set(NKEY, local().filter((m) => m.id !== n.id));
+        renderNotes();
       } }))));
-    const form = el('form', { onsubmit: (e) => {
+    const saveTo = CLOUD.on ? 'Shared with every Cleary coach.' : 'Saved on this device. Sign in to share with the staff.';
+    const form = el('form', { onsubmit: async (e) => {
       e.preventDefault();
       const f = e.currentTarget, text = f.querySelector('textarea').value.trim();
       if (!text) return;
-      const d = new Date();
-      store.set(NKEY, [...local(), { id: String(d.getTime()), team, player: f.querySelector('[name=p]').value, game: f.querySelector('[name=g]').value,
-        text, by: f.querySelector('[name=by]').value.trim(), date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }]);
-      try { localStorage.setItem('whac-coach-name', f.querySelector('[name=by]').value.trim()); } catch (x) {}
+      const by = f.querySelector('[name=by]').value.trim(), player = f.querySelector('[name=p]').value, game = f.querySelector('[name=g]').value;
+      try { localStorage.setItem('whac-coach-name', by); } catch (x) {}
+      if (CLOUD.on) {
+        const r = await CLOUD.sb.from('whac_notes').insert({ team, player, game, body: text, created_name: by || CLOUD.name }).select('id,team,player,game,body,created_name,created_at').single();
+        if (r.error) { window.alert("Couldn't save to the shared notes: " + r.error.message); return; }
+        CLOUD.notes.push(r.data);
+      } else {
+        const d = new Date();
+        store.set(NKEY, [...local(), { id: String(d.getTime()), team, player, game, text, by, date: day() }]);
+      }
+      document.activeElement && document.activeElement.blur && document.activeElement.blur();
       formOpen = false; renderNotes();
     } },
       el('select', { name: 'p', 'aria-label': 'Player' }, el('option', { value: '', text: 'Whole team' }), ...R.map((r) => el('option', { value: r.name, text: r.name }))),
       el('select', { name: 'g', 'aria-label': 'Game' }, el('option', { value: '', text: 'No specific game' }), ...S.map((g) => el('option', { value: g.label + ' vs ' + g.opponent.replace(/^No\. \d+ /, ''), text: g.label + ' · ' + g.result + ' ' + g.score + ' vs ' + g.opponent }))),
-      el('textarea', { 'aria-label': 'Note', placeholder: 'What happened? e.g. "Threw 140 pitches on Mar 3 — skews his pitch-count numbers" or "Played through a broken hand in April"' }),
-      el('div', { class: 'row' }, el('input', { name: 'by', placeholder: 'Your name (optional)', value: (() => { try { return localStorage.getItem('whac-coach-name') || ''; } catch (x) { return ''; } })() }),
+      el('textarea', { 'aria-label': 'Note', placeholder: 'What happened? e.g. "Threw 140 pitches on Mar 3, which skews his pitch-count numbers" or "Played through a broken hand in April"' }),
+      el('div', { class: 'row' }, el('input', { name: 'by', placeholder: 'Your name (optional)', value: (() => { try { return localStorage.getItem('whac-coach-name') || (CLOUD.on ? CLOUD.name : ''); } catch (x) { return ''; } })() }),
         el('button', { type: 'submit', class: 'a', text: 'Save note' }), el('button', { type: 'button', class: 'a', text: 'Cancel', onclick: () => { formOpen = false; renderNotes(); } }),
-        el('small', { text: 'Saved on this device.' })));
-    const copy = mine.length ? el('button', { type: 'button', class: 'a', text: 'Copy my notes', title: 'Copy your notes so you can send them to the staff', onclick: (e) => {
-      const txt = TNAME() + ' coach notes\n' + mine.map((n) => '- ' + [n.player, n.game].filter(Boolean).join(', ') + (n.player || n.game ? ': ' : '') + n.text + (n.by ? ' (' + n.by + ')' : '')).join('\n');
-      const b = e.currentTarget; const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy my notes'; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => window.prompt('Copy these notes:', txt)); else window.prompt('Copy these notes:', txt);
-    } }) : null;
+        el('small', { text: saveTo })));
     host.replaceChildren(...[
       el('div', { class: 'hd' }, el('b', { text: 'Coach notes: major outliers' }),
-        el('span', { class: 'c', text: all.length ? all.length + (all.length === 1 ? ' note' : ' notes') : 'Injuries, odd games or anything that bends the numbers' }),
-        copy, formOpen ? null : el('button', { type: 'button', class: 'a', text: '+ Add a note', onclick: () => { formOpen = true; renderNotes(); const t = host.querySelector('textarea'); if (t) t.focus(); } })),
+        el('span', { class: 'c', text: all.length ? all.length + (all.length === 1 ? ' note' : ' notes') + (CLOUD.on ? ' · shared' : '') : 'Injuries, odd games or anything that bends the numbers' }),
+        el('button', { type: 'button', class: 'a' + (CLOUD.on ? ' on' : ''), text: CLOUD.user ? (CLOUD.on ? '✓ ' + (CLOUD.name.split(' ')[0] || 'Coach') : 'Signed in') : 'Coach sign in', onclick: () => { signOpen = !signOpen; signMsg = ''; renderNotes(); } }),
+        formOpen ? null : el('button', { type: 'button', class: 'a', text: '+ Add a note', onclick: () => { formOpen = true; renderNotes(); const t = host.querySelector('textarea'); if (t) t.focus(); } })),
+      signOpen ? signPanel() : null,
       all.length ? list : null, formOpen ? form : null].filter(Boolean));
   };
-  // shared notes (added for everyone) live in data/outliers.json
+  // site-wide notes (added for everyone) can also live in data/outliers.json
   draw('outliers', () => renderNotes());
   const hook = el('div', { style: 'display:none', 'data-draw': 'outliers', 'data-src': 'outliers roster schedule' });
   document.body.append(hook);
-  // redraw the notes when the team changes
   const teamSel = document.getElementById('teamSel');
   if (teamSel) teamSel.addEventListener('change', () => setTimeout(renderNotes, 50));
   window.addEventListener('hashchange', () => setTimeout(renderNotes, 50));
+  if (CLOUD.sb) {
+    CLOUD.sb.auth.onAuthStateChange((ev, session) => {
+      CLOUD.user = session ? session.user : null;
+      setTimeout(async () => { try { await cloudLoad(); } catch (e) { CLOUD.on = false; CLOUD.err = 'Could not reach the shared notes.'; } if (CLOUD.on) signOpen = false; const a = document.activeElement; if (a && a.closest && a.closest('.tx-sign')) a.blur(); renderNotes(); }, 0);
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && CLOUD.on) cloudLoad().then(renderNotes, () => {}); });
+  }
   renderNotes();
+})();
+
+/* ---------- 4. When each pitcher came in (Pitchers tab) ----------
+   Relief entries are bucketed by innings left in the game (final inning played - entry inning + 1),
+   so 7- and 9-inning games line up. A second view shows the raw inning, split by game length. */
+(function () {
+  if (typeof draw !== 'function' || typeof rowsOf !== 'function') return;
+  const el = (t, a = {}, ...kids) => {
+    const e = document.createElement(t);
+    for (const [k, v] of Object.entries(a)) {
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v);
+    }
+    kids.flat().forEach((k) => { if (k != null && k !== false) e.append(k); });
+    return e;
+  };
+  document.head.appendChild(el('style', { text: `
+.en-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.en-ctl button{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#C9D4EE}
+.en-ctl button.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold,#fff)}
+.en-ctl .sp{flex:1}
+.en-ctl label{font-size:12px;color:#AEB9D3;display:flex;gap:6px;align-items:center}
+.en-ctl select{font:inherit;font-size:12.5px;color:#EEF2FA;background:#0B1430;border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:4px 6px}
+table.en-grid{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+table.en-grid th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#AEB9D3;font-weight:700;padding:4px 6px;text-align:center;white-space:nowrap;vertical-align:bottom}
+table.en-grid th button{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+table.en-grid th.pl,table.en-grid td.pl{text-align:left}
+table.en-grid td{text-align:center;padding:6px 6px;border-radius:4px;color:#EEF2FA;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.en-grid td.pl{padding-left:2px;cursor:pointer}
+table.en-grid td.pl:hover{text-decoration:underline}
+table.en-grid td.c{background:rgba(255,213,74,calc(var(--a) * .85));color:var(--fg,#EEF2FA);font-weight:700}
+table.en-grid td.z{color:rgba(255,255,255,.22)}
+table.en-grid td.tot{color:#C9D4EE}
+table.en-grid td.st{background:rgba(120,160,255,calc(var(--a) * .7));font-weight:700}
+table.en-grid .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:rgba(255,255,255,.25);vertical-align:1px}
+table.en-grid .dot.ok{background:#54C882}
+table.en-grid .dot.no{background:#FF6E6E}
+.en-note{font-size:12px;color:#AEB9D3;margin-top:6px}
+`}));
+  const V = { mode: 'left', len: '7', sort: 'app' };
+  const BUCKETS = [['start', 'Started'], ['early', 'Early relief', '4+ innings left'], ['mid', 'Middle', '3 left'], ['setup', 'Setup', '2 left'], ['last', 'Last inning', '1 left'], ['fin', 'Finished game', 'last pitcher, in relief']];
+  const back = (s) => s === 'Returning' || s === 'Eligible by class';
+  draw('entry', (box) => {
+    const GP = rowsOf('game_pit'), PA = rowsOf('pa_log'), P = rowsOf('pit_adv');
+    if (!GP || !PA) { box.textContent = '—'; return; }
+    const ok = (g) => (typeof seen === 'function' ? seen(g) : true);
+    // per game: last inning played, first inning for each of our pitchers, and who threw last
+    const final = {}, first = {}, lastP = {};
+    PA.forEach((r) => {
+      final[r.g] = Math.max(final[r.g] || 0, r.inn);
+      if (r.side !== 'P') return;
+      const k = r.g + '|' + r.player;
+      if (!(k in first) || r.inn < first[k]) first[k] = r.inn;
+      lastP[r.g] = r.player;
+    });
+    const status = {}; (P || []).forEach((p) => { status[p.player] = p.status; });
+    const by = {};
+    let unknown = 0;
+    GP.forEach((r) => {
+      if (!ok(r.g)) return;
+      const a = by[r.player] = by[r.player] || { player: r.player, app: 0, start: 0, early: 0, mid: 0, setup: 0, last: 0, fin: 0, raw7: {}, raw9: {}, rel: 0 };
+      a.app++;
+      if (r.start) { a.start++; return; }
+      a.rel++;
+      const ent = first[r.g + '|' + r.player], F = final[r.g];
+      if (!ent || !F) { unknown++; return; }
+      const left = F - ent + 1;
+      a[left >= 4 ? 'early' : left === 3 ? 'mid' : left === 2 ? 'setup' : 'last']++;
+      if (lastP[r.g] === r.player) a.fin++;
+      const raw = F <= 7 ? a.raw7 : F >= 9 ? a.raw9 : null; // 8-inning games fit neither length cleanly
+      if (raw) { const key = ent >= (F <= 7 ? 8 : 10) ? 'x' : String(ent); raw[key] = (raw[key] || 0) + 1; }
+    });
+    let rows = Object.values(by);
+    const len7 = Object.keys(final).filter((g) => ok(+g) && final[g] <= 7).length, len9 = Object.keys(final).filter((g) => ok(+g) && final[g] >= 9).length;
+    const len8 = Object.keys(final).filter((g) => ok(+g) && final[g] === 8).length;
+    // columns for this view
+    let cols;
+    if (V.mode === 'left') cols = BUCKETS.map(([k, t, sub]) => ({ k, t, sub, get: (a) => a[k] }));
+    else {
+      const n = V.len === '7' ? 7 : 9, raw = V.len === '7' ? 'raw7' : 'raw9';
+      cols = [{ k: 'start', t: 'Started', get: (a) => a.start }]
+        .concat(Array.from({ length: n - 1 }, (_, i) => ({ k: 'i' + (i + 2), t: ordInn(i + 2), get: (a) => a[raw][String(i + 2)] || 0 })))
+        .concat([{ k: 'ix', t: 'Extras', get: (a) => a[raw].x || 0 }]);
+      rows = rows.filter((a) => a.start || cols.slice(1).some((c) => c.get(a)));
+    }
+    const sortKey = V.sort;
+    rows.sort((a, b) => sortKey === 'player' ? a.player.localeCompare(b.player)
+      : sortKey === 'app' ? b.app - a.app || b.rel - a.rel
+      : ((cols.find((c) => c.k === sortKey) || cols[0]).get(b) - (cols.find((c) => c.k === sortKey) || cols[0]).get(a)) || b.app - a.app);
+    const max = Math.max(1, ...rows.flatMap((a) => cols.map((c) => c.get(a))));
+    const seg = (key, opts) => opts.map(([v, t]) => el('button', { type: 'button', class: V[key] === v ? 'on' : '', text: t, onclick: () => { V[key] = v; if (key === 'mode' || key === 'len') V.sort = 'app'; draw('entry'); } }));
+    const ctl = el('div', { class: 'en-ctl' },
+      ...seg('mode', [['left', 'By innings left'], ['raw', 'By inning number']]),
+      V.mode === 'raw' ? el('span', { class: 'sp' }) : null,
+      ...(V.mode === 'raw' ? seg('len', [['7', '7-inning games (' + len7 + ')'], ['9', '9-inning games (' + len9 + ')']]) : []));
+    const th = (k, t, sub) => el('th', { class: k === 'player' ? 'pl' : '', title: sub || null, 'aria-sort': V.sort === k ? 'descending' : null },
+      el('button', { type: 'button', onclick: () => { V.sort = k; draw('entry'); } }, t + (V.sort === k ? ' ↓' : '')), sub ? el('div', { style: 'font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px;color:#8E9AB8', text: sub }) : null);
+    const table = el('table', { class: 'en-grid' },
+      el('thead', {}, el('tr', {}, th('player', 'Pitcher'), th('app', 'APP'), ...cols.map((c) => th(c.k, c.t, c.sub)))),
+      el('tbody', {}, ...rows.map((a) => {
+        const s = status[a.player];
+        return el('tr', {},
+          el('td', { class: 'pl', title: s || null, onclick: () => { view.player = a.player; show('players'); try { dash.setLink(pid('players')); } catch (e) {} draw('plist'); draw('pcard'); } },
+            el('span', { class: 'dot ' + (s ? (back(s) ? 'ok' : 'no') : '') }), a.player),
+          el('td', { class: 'tot', text: a.app }),
+          ...cols.map((c) => { const v = c.get(a); const td = el('td', { class: v ? (c.k === 'start' ? 'st' : 'c') : 'z', text: v || '·' }); if (v) { const al = 0.18 + 0.82 * (v / max); td.style.setProperty('--a', al.toFixed(2)); if (c.k !== 'start' && al > 0.6) td.style.setProperty('--fg', '#1A1A1A'); } return td; }));
+      })));
+    const notes = [];
+    if (V.mode === 'raw') notes.push('Only games that went 7 innings or fewer (' + len7 + ') or 9 or more (' + len9 + ') are shown here' + (len8 ? '; ' + len8 + ' game' + (len8 === 1 ? '' : 's') + ' that went 8 innings fit neither and are left out of this view' : '') + '. Extras counts entries after the 7th or 9th.');
+    if (unknown) notes.push(unknown + ' relief outing' + (unknown === 1 ? ' has' : 's have') + ' no play-by-play, so ' + (unknown === 1 ? 'it isn\'t' : 'they aren\'t') + ' placed.');
+    notes.push('Green dot: can return in 2027. Red: listed senior or not on the 2027 roster. Click a name for his card.');
+    box.replaceChildren(ctl, el('div', { class: 'md-scroll' }, table), el('p', { class: 'en-note', text: notes.join(' ') }));
+  });
 })();
