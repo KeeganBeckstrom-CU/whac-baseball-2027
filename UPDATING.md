@@ -1,8 +1,19 @@
-# How the scheduled update works
+# How updates work
 
 This site is static. Every number it shows comes from a JSON file in `data/`.
 `data/_datasets.json` lists every dataset with a short description of where it comes from.
-A scheduled job runs Monday mornings and Wednesday evenings (Eastern) and follows the steps below.
+
+## Check for updates (the button)
+
+There is no scheduled job. The **Check for updates** button at the top of every page opens
+GitHub > Actions > *Check for updates*; tap **Run workflow**. In about 2 minutes `scripts/check_watch.mjs` has opened every
+roster, schedule, staff and news page in the watch files and written `data/watch_check.json`, which the site shows
+under the button: which pages changed since the last check, with the new lines and a link. The first run only sets
+the baseline. The check never edits team data.
+
+## Updating the data after a check
+
+When the check shows a changed page, ask Claude to update the site from it, following the steps below.
 
 ## Rules
 
