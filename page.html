@@ -517,6 +517,28 @@
       <th><button class="md-sort" data-target="hit" data-sort="player">Player</button></th><th><button class="md-sort" data-target="hit" data-sort="cls">Class</button></th><th><button class="md-sort" data-target="hit" data-sort="pos">Pos</button></th><th><button class="md-sort" data-target="hit" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="hit" data-sort="gs">GS</button></th><th><button class="md-sort" data-target="hit" data-sort="ab">AB</button></th><th><button class="md-sort" data-target="hit" data-sort="avg">AVG</button></th><th><button class="md-sort" data-target="hit" data-sort="obp">OBP</button></th><th><button class="md-sort" data-target="hit" data-sort="slg">SLG</button></th><th><button class="md-sort" data-target="hit" data-sort="ops">OPS</button></th><th><button class="md-sort" data-target="hit" data-sort="iso">ISO</button></th><th><button class="md-sort" data-target="hit" data-sort="woba">wOBA</button></th><th><button class="md-sort" data-target="hit" data-sort="hr">HR</button></th><th><button class="md-sort" data-target="hit" data-sort="rbi">RBI</button></th><th><button class="md-sort" data-target="hit" data-sort="sb">SB</button></th><th><button class="md-sort" data-target="hit" data-sort="bb">BB</button></th><th><button class="md-sort" data-target="hit" data-sort="so">K</button></th><th><button class="md-sort" data-target="hit" data-sort="hbp">HBP</button></th><th><button class="md-sort" data-target="hit" data-sort="bb_pct">BB%</button></th><th><button class="md-sort" data-target="hit" data-sort="k_pct">K%</button></th><th><button class="md-sort" data-target="hit" data-sort="conf_avg">WHAC AVG</button></th><th><button class="md-sort" data-target="hit" data-sort="conf_ops">WHAC OPS</button></th><th><button class="md-sort" data-target="hit" data-sort="ops25">2025 OPS</button></th>
       </tr></thead><tbody data-src="hit_adv game_bat schedule" data-draw="hit"></tbody></table></div>
   </div>
+  <h2 class="tx-split">Hitters: partial numbers <span class="md-tag p">Partial</span></h2>
+  <p class="md-cap tx-split-cap">These come from play-by-play and scorer notes that cover only part of the season. How much each stat covers is under Scouting, Tendencies, Partial numbers.</p>
+  <div class="md-card md-part" id="tend-hitters-p">
+    <h2 class="md-h">Hitter pitch data and direction <span class="md-tag p">Partial</span></h2>
+    <p class="md-cap">FP means first pitch. Whiff is misses per swing. K looking is the share of marked strikeouts taken. Direction counts batted balls with a named direction. Errors count by the fielder who made them, and fielder's choices often have none. Hitters with at least 16 plate appearances.</p>
+    <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="thp" data-sort="player">Hitter</button></th><th><button class="md-sort" data-target="thp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="thp" data-sort="pa">PA</button></th><th><button class="md-sort" data-target="thp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="thp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="thp" data-sort="p_pa">P/PA</button></th><th><button class="md-sort" data-target="thp" data-sort="fp_swing">FP swing</button></th><th><button class="md-sort" data-target="thp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="thp" data-sort="k_look">K looking</button></th><th><button class="md-sort" data-target="thp" data-sort="dir_n">With direction</button></th><th><button class="md-sort" data-target="thp" data-sort="pull">Pull</button></th><th><button class="md-sort" data-target="thp" data-sort="center">Center</button></th><th><button class="md-sort" data-target="thp" data-sort="oppo">Oppo</button></th><th><button class="md-sort" data-target="thp" data-sort="bunts">Bunts</button></th></tr></thead><tbody data-src="tendency_hit pa_log schedule" data-draw="thp"></tbody></table></div>
+  </div>
+  <div class="md-card md-part" id="spray">
+    <h2 class="md-h">Spray chart <span class="md-tag p">Partial</span></h2>
+    <p class="md-cap">One hitter at a time. Zones show where the scorer placed the ball, not exact spots. The first fielder to touch it counts on ground balls, errors and double plays. In the infield, Left, Mid and Right mean through the left side, up the middle and through the right side. Sacrifices aren't at-bats, so they stay out. The filter above applies here.</p>
+    <div class="md-spray-ctl">
+      <select class="md-input" id="spraySel" aria-label="Choose a hitter" data-draw="spray_sel" data-src="spray pa_log"></select>
+      <div class="md-subtabs" role="tablist" aria-label="Choose which batted balls to show">
+        <button class="md-subtab on" data-sk="all" role="tab" aria-selected="true">All batted balls</button>
+        <button class="md-subtab" data-sk="hits" role="tab" aria-selected="false">Hits</button>
+        <button class="md-subtab" data-sk="outs" role="tab" aria-selected="false">Outs</button>
+      </div>
+    </div>
+    <div class="md-cred" data-draw="spray_cred" data-src="spray pa_log"></div>
+    <div class="md-spray-chart" data-draw="spray_chart" data-src="spray pa_log"></div>
+    <p class="md-cap" data-draw="spray_foot" data-src="spray pa_log roster"></p>
+  </div>
 </section>
 
 <section class="md-page" id="pitchers" hidden>
@@ -571,6 +593,13 @@
       <thead><tr>
       <th><button class="md-sort" data-target="pit" data-sort="player">Player</button></th><th><button class="md-sort" data-target="pit" data-sort="cls">Class</button></th><th><button class="md-sort" data-target="pit" data-sort="throws">Pos</button></th><th><button class="md-sort" data-target="pit" data-sort="role">2026 role</button></th><th><button class="md-sort" data-target="pit" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="pit" data-sort="ip">IP</button></th><th><button class="md-sort" data-target="pit" data-sort="era">ERA</button></th><th><button class="md-sort" data-target="pit" data-sort="fip">FIP</button></th><th><button class="md-sort" data-target="pit" data-sort="whip">WHIP</button></th><th><button class="md-sort" data-target="pit" data-sort="w">W</button></th><th><button class="md-sort" data-target="pit" data-sort="l">L</button></th><th><button class="md-sort" data-target="pit" data-sort="sv">SV</button></th><th><button class="md-sort" data-target="pit" data-sort="app">APP</button></th><th><button class="md-sort" data-target="pit" data-sort="gs">GS</button></th><th><button class="md-sort" data-target="pit" data-sort="so">K</button></th><th><button class="md-sort" data-target="pit" data-sort="bb">BB</button></th><th><button class="md-sort" data-target="pit" data-sort="hbp">HBP</button></th><th><button class="md-sort" data-target="pit" data-sort="hr">HR</button></th><th><button class="md-sort" data-target="pit" data-sort="baa">BAA</button></th><th><button class="md-sort" data-target="pit" data-sort="k9">K/9</button></th><th><button class="md-sort" data-target="pit" data-sort="free9">BB+HBP/9</button></th><th><button class="md-sort" data-target="pit" data-sort="conf_era">WHAC ERA</button></th><th><button class="md-sort" data-target="pit" data-sort="era25">2025 ERA</button></th>
       </tr></thead><tbody data-src="pit_adv game_pit schedule" data-draw="pit"></tbody></table></div>
+  </div>
+  <h2 class="tx-split">Pitchers: partial numbers <span class="md-tag p">Partial</span></h2>
+  <p class="md-cap tx-split-cap">These come from play-by-play and scorer notes that cover only part of the season. How much each stat covers is under Scouting, Tendencies, Partial numbers.</p>
+  <div class="md-card md-part" id="tend-pitchers-p">
+    <h2 class="md-h">Pitcher pitch data <span class="md-tag p">Partial</span></h2>
+    <p class="md-cap">Strike is strikes per pitch. Pitch counts are above. Pitchers with at least 16 batters faced.</p>
+    <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="tpp" data-sort="player">Pitcher</button></th><th><button class="md-sort" data-target="tpp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="tpp" data-sort="bf">BF</button></th><th><button class="md-sort" data-target="tpp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="tpp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="tpp" data-sort="strike">Strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="fp_strike">FP strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="tpp" data-sort="k_look">K looking</button></th></tr></thead><tbody data-src="tendency_pit pa_log schedule" data-draw="tpp"></tbody></table></div>
   </div>
 </section>
 
@@ -641,21 +670,6 @@
     <h2 class="md-h">What the partial numbers show <span class="md-tag p">Partial</span></h2>
     <div class="md-list" data-draw="list" data-section="tendp" data-src="program_notes">—</div>
   </div>
-  <div class="md-card md-part" id="spray">
-    <h2 class="md-h">Spray chart <span class="md-tag p">Partial</span></h2>
-    <p class="md-cap">One hitter at a time. Zones show where the scorer placed the ball, not exact spots. The first fielder to touch it counts on ground balls, errors and double plays. In the infield, Left, Mid and Right mean through the left side, up the middle and through the right side. Sacrifices aren't at-bats, so they stay out. The filter above applies here.</p>
-    <div class="md-spray-ctl">
-      <select class="md-input" id="spraySel" aria-label="Choose a hitter" data-draw="spray_sel" data-src="spray pa_log"></select>
-      <div class="md-subtabs" role="tablist" aria-label="Choose which batted balls to show">
-        <button class="md-subtab on" data-sk="all" role="tab" aria-selected="true">All batted balls</button>
-        <button class="md-subtab" data-sk="hits" role="tab" aria-selected="false">Hits</button>
-        <button class="md-subtab" data-sk="outs" role="tab" aria-selected="false">Outs</button>
-      </div>
-    </div>
-    <div class="md-cred" data-draw="spray_cred" data-src="spray pa_log"></div>
-    <div class="md-spray-chart" data-draw="spray_chart" data-src="spray pa_log"></div>
-    <p class="md-cap" data-draw="spray_foot" data-src="spray pa_log roster"></p>
-  </div>
   <div class="md-card md-part" id="splits-hand">
     <h2 class="md-h">Results vs left- and right-handers <span class="md-tag p">Partial</span></h2>
     <p class="md-cap" data-draw="lr_note" data-src="lr_split">—</p>
@@ -671,16 +685,6 @@
       <div class="md-splitbox"><h3 class="md-h3">Hitters</h3><select class="md-input" id="shSel2" aria-label="Choose a player" data-draw="sel_h" data-src="tendency_hit"></select><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="pa_log" data-draw="splits_hp"></tbody></table></div></div>
       <div class="md-splitbox"><h3 class="md-h3">Pitchers, results against</h3><select class="md-input" id="spSel2" aria-label="Choose a player" data-draw="sel_p" data-src="tendency_pit"></select><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="pa_log" data-draw="splits_pp"></tbody></table></div></div>
     </div>
-  </div>
-  <div class="md-card md-part" id="tend-hitters-p">
-    <h2 class="md-h">Hitter pitch data and direction <span class="md-tag p">Partial</span></h2>
-    <p class="md-cap">FP means first pitch. Whiff is misses per swing. K looking is the share of marked strikeouts taken. Direction counts batted balls with a named direction. Errors count by the fielder who made them, and fielder's choices often have none. Hitters with at least 16 plate appearances.</p>
-    <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="thp" data-sort="player">Hitter</button></th><th><button class="md-sort" data-target="thp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="thp" data-sort="pa">PA</button></th><th><button class="md-sort" data-target="thp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="thp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="thp" data-sort="p_pa">P/PA</button></th><th><button class="md-sort" data-target="thp" data-sort="fp_swing">FP swing</button></th><th><button class="md-sort" data-target="thp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="thp" data-sort="k_look">K looking</button></th><th><button class="md-sort" data-target="thp" data-sort="dir_n">With direction</button></th><th><button class="md-sort" data-target="thp" data-sort="pull">Pull</button></th><th><button class="md-sort" data-target="thp" data-sort="center">Center</button></th><th><button class="md-sort" data-target="thp" data-sort="oppo">Oppo</button></th><th><button class="md-sort" data-target="thp" data-sort="bunts">Bunts</button></th></tr></thead><tbody data-src="tendency_hit pa_log schedule" data-draw="thp"></tbody></table></div>
-  </div>
-  <div class="md-card md-part" id="tend-pitchers-p">
-    <h2 class="md-h">Pitcher pitch data <span class="md-tag p">Partial</span></h2>
-    <p class="md-cap">Strike is strikes per pitch. Pitch counts are on the Pitchers tab. Pitchers with at least 16 batters faced.</p>
-    <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="tpp" data-sort="player">Pitcher</button></th><th><button class="md-sort" data-target="tpp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="tpp" data-sort="bf">BF</button></th><th><button class="md-sort" data-target="tpp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="tpp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="tpp" data-sort="strike">Strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="fp_strike">FP strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="tpp" data-sort="k_look">K looking</button></th></tr></thead><tbody data-src="tendency_pit pa_log schedule" data-draw="tpp"></tbody></table></div>
   </div>
   </div>
 </section>

@@ -228,7 +228,7 @@ html.phone .og-cap dt{padding-top:4px}
   }
 
   /* ---------- 3. Long tables: first 10 rows, then Show all ---------- */
-  const LIMIT = 15, OVER = 25;
+  const LIMIT = 25, OVER = 60; // only the very long tables (matchups) get cut
   const trimTables = () => {
     root.querySelectorAll('table.md-table').forEach((t) => {
       if (t.closest('#st-print')) return;

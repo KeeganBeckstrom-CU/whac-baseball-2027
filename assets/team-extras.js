@@ -101,6 +101,8 @@
 .tx-notes form .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tx-notes form .row small{color:#AEB9D3;font-size:12px}
 .md.whac-on .tx-notes{display:none!important}
+.tx-split{margin:26px 0 4px;font-family:var(--serif);font-size:20px;color:#fff;display:flex;align-items:center;gap:10px;padding-top:14px;border-top:2px dashed rgba(255,255,255,.18)}
+.tx-split-cap{margin:0 0 12px}
 html.phone .tx-notes form{grid-template-columns:1fr}
 html.phone .tx-pos-sum{grid-template-columns:1fr 1fr}
 @media print{.tx-notes form,.tx-notes button{display:none!important}}`;
