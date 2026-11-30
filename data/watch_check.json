@@ -1,1 +1,283 @@
-[]
+[
+ {
+  "ran_at": "2026-11-30T23:47:53.471Z",
+  "pages": 36,
+  "changed": 0,
+  "failed": 20,
+  "first": 16,
+  "results": [
+   {
+    "team": "Cleary",
+    "item": "2027 roster",
+    "url": "https://cleary.prestosports.com/sports/bsb/2026-27/roster",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Cleary",
+    "item": "2027 schedule",
+    "url": "https://cleary.prestosports.com/sports/bsb/2026-27/schedule",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Cleary",
+    "item": "2027 staff",
+    "url": "https://cleary.prestosports.com/sports/bsb/2026-27/coaches",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Defiance",
+    "item": "2027 roster",
+    "url": "https://www.defianceathletics.com/sports/bsb/2026-27/roster",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Defiance",
+    "item": "2027 schedule",
+    "url": "https://www.defianceathletics.com/sports/bsb/2026-27/releases/20261028s2evox",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Defiance",
+    "item": "2027 staff",
+    "url": "https://www.defianceathletics.com/sports/bsb/coaches/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Defiance",
+    "item": "Commits",
+    "url": "https://www.defianceathletics.com/sports/bsb/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Madonna",
+    "item": "2027 schedule",
+    "url": "https://naiastats.prestosports.com/sports/bsb/2026-27/teams/madonnamich",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Michigan-Dearborn",
+    "item": "2027 roster",
+    "url": "https://athletics.umdearborn.edu/sports/bsb/2025-26/roster",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Michigan-Dearborn",
+    "item": "2027 schedule",
+    "url": "https://athletics.umdearborn.edu/sports/bsb/2026-27/schedule",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Michigan-Dearborn",
+    "item": "Head coach",
+    "url": "https://athletics.umdearborn.edu/sports/bsb/coaches/Rich_Robinson",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Michigan-Dearborn",
+    "item": "Commits",
+    "url": "https://athletics.umdearborn.edu/sports/bsb/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Northwestern Ohio",
+    "item": "2027 roster",
+    "url": "https://unohracers.com/sports/bsb/2026-27/roster",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Northwestern Ohio",
+    "item": "2027 schedule",
+    "url": "https://unohracers.com/sports/bsb/2026-27/schedule",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Northwestern Ohio",
+    "item": "Coaching staff",
+    "url": "https://unohracers.com/sports/bsb/2026-27/releases/20260811m213zm",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Northwestern Ohio",
+    "item": "Commits",
+    "url": "https://unohracers.com/sports/bsb/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Rochester Christian",
+    "item": "2027 roster",
+    "url": "https://rochesteruniversity.prestosports.com/sports/bsb/2026-27/roster",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Rochester Christian",
+    "item": "2027 schedule",
+    "url": "https://rochesteruniversity.prestosports.com/sports/bsb/2026-27/schedule",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Rochester Christian",
+    "item": "2027 staff",
+    "url": "https://rochesteruniversity.prestosports.com/sports/bsb/coaches/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Rochester Christian",
+    "item": "Commits",
+    "url": "https://rochesteruniversity.prestosports.com/sports/bsb/index",
+    "http": 403,
+    "status": "could not open",
+    "error": "HTTP 403"
+   },
+   {
+    "team": "Aquinas",
+    "item": "2027 roster",
+    "url": "https://aqsaints.com/sports/baseball/roster/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Aquinas",
+    "item": "2027 schedule",
+    "url": "https://aqsaints.com/sports/baseball/schedule/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Aquinas",
+    "item": "2027 staff",
+    "url": "https://aqsaints.com/sports/baseball/coaches",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Cornerstone",
+    "item": "2027 roster",
+    "url": "https://cugoldeneagles.com/sports/baseball/roster/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Cornerstone",
+    "item": "2027 schedule",
+    "url": "https://cugoldeneagles.com/sports/baseball/schedule",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Cornerstone",
+    "item": "2027 staff",
+    "url": "https://cugoldeneagles.com/sports/baseball/coaches",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Cornerstone",
+    "item": "Commits",
+    "url": "https://www.prepbaseballreport.com/michigan/commitments",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Indiana Tech",
+    "item": "2027 roster",
+    "url": "https://indianatechwarriors.com/sports/baseball/roster/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Indiana Tech",
+    "item": "2027 schedule",
+    "url": "https://indianatechwarriors.com/sports/baseball/schedule/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Lawrence Tech",
+    "item": "2027 roster",
+    "url": "https://ltuathletics.com/sports/baseball/roster/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Lawrence Tech",
+    "item": "2027 schedule",
+    "url": "https://ltuathletics.com/sports/baseball/schedule/2027",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Madonna",
+    "item": "2027 roster",
+    "url": "https://mucrusaders.com/sports/baseball/roster",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Madonna",
+    "item": "NAIA preseason poll",
+    "url": "https://www.naia.org/sports/baseball/polls/",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Madonna",
+    "item": "Incoming transfers",
+    "url": "https://mucrusaders.com/sports/baseball/archives",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Madonna",
+    "item": "Aamir Mitchell",
+    "url": "https://gozips.com/sports/baseball/roster/aamir-mitchell/10470",
+    "http": 200,
+    "status": "first look"
+   },
+   {
+    "team": "Madonna",
+    "item": "Coaching staff",
+    "url": "https://mucrusaders.com/sports/baseball/coaches",
+    "http": 200,
+    "status": "first look"
+   }
+  ]
+ }
+]
