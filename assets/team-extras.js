@@ -499,3 +499,97 @@ table.en-grid .dot.no{background:#FF6E6E}
     box.replaceChildren(ctl, el('div', { class: 'md-scroll' }, table), el('p', { class: 'en-note', text: notes.join(' ') }));
   });
 })();
+
+/* ---------- 5. How much of each partial stat we have ----------
+   A meter under each Partial section: the share and the raw volume (e.g. 71% · 1,920 of 2,690 PA).
+   The left/right tables drop the "hand not found" row and show what share of PAs the hand is known
+   for, with a warning when the unknowns could swing the split. */
+(function () {
+  if (typeof draw !== 'function' || typeof rowsOf !== 'function') return;
+  const el = (t, a = {}, ...kids) => {
+    const e = document.createElement(t);
+    for (const [k, v] of Object.entries(a)) {
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (v != null && v !== false) e.setAttribute(k, v);
+    }
+    kids.flat().forEach((k) => { if (k != null && k !== false) e.append(k); });
+    return e;
+  };
+  document.head.appendChild(el('style', { text: `
+.tx-cov{display:flex;flex-wrap:wrap;gap:8px 18px;margin:2px 0 10px}
+.tx-cov:empty{display:none}
+.tx-m{flex:1 1 15rem;min-width:0;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:7px 10px}
+.tx-m .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tx-m .pct{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;color:#fff}
+.tx-m .lab{font-size:12.5px;font-weight:700;color:#DDE4F3}
+.tx-m .vol{font-size:12.5px;color:#AEB9D3;margin-left:auto;font-variant-numeric:tabular-nums}
+.tx-m .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.1);margin-top:6px}
+.tx-m .bar i{display:block;height:100%}
+.tx-m .bar i.k{background:#54C882}
+.tx-m .bar i.l{background:#7FA8FF}
+.tx-m .bar i.r{background:#FFD54A}
+.tx-m .bar i.u{background:rgba(255,110,110,.75)}
+.tx-m.lo .pct{color:#FF9B9B}
+.tx-m.mid .pct{color:#FFE7A0}
+.tx-m .key{display:flex;gap:12px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:#C9D4EE}
+.tx-m .key span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0;background:var(--c)}
+.tx-warn{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#FFD0D0;background:rgba(231,19,26,.14);border:1px solid rgba(255,110,110,.4);border-radius:6px;padding:6px 10px}
+.tx-ok{flex-basis:100%;font-size:12px;color:#AEB9D3}
+`}));
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const meter = (label, have, total, unit) => {
+    const pct = total ? Math.round((100 * have) / total) : 0;
+    const m = el('div', { class: 'tx-m ' + (pct < 50 ? 'lo' : pct < 80 ? 'mid' : '') },
+      el('div', { class: 'top' }, el('span', { class: 'pct', text: total ? pct + '%' : '—' }), el('span', { class: 'lab', text: label }),
+        el('span', { class: 'vol', text: fmt(have) + ' of ' + fmt(total) + ' ' + unit })),
+      el('div', { class: 'bar' }, el('i', { class: 'k', style: 'width:' + pct + '%' })));
+    return m;
+  };
+  const NOBIP = new Set(['BB', 'HBP', 'K', 'CI', 'INT']);
+  draw('covstrip', (box) => {
+    const pa = rowsOf('pa_log'), gp = rowsOf('game_pit');
+    if (!pa || !gp) { box.replaceChildren(); return; }
+    const ok = (g) => (typeof seen === 'function' ? seen(g) : true);
+    const P = (side) => pa.filter((r) => r.side === side && ok(r.g));
+    const k = box.dataset.kind, out = [];
+    if (k === 'hpitch' || k === 'ppitch') {
+      const rs = P(k === 'hpitch' ? 'H' : 'P');
+      out.push(meter('have pitch-by-pitch data', rs.filter((r) => r.t).length, rs.length, 'plate appearances'));
+      if (k === 'hpitch') { const bip = rs.filter((r) => !NOBIP.has(r.res)); out.push(meter('have a direction', bip.filter((r) => r.z).length, bip.length, 'balls in play')); }
+    } else if (k === 'spray') {
+      const bip = P('H').filter((r) => !NOBIP.has(r.res));
+      out.push(meter('of balls in play have a location (whole team)', bip.filter((r) => r.z).length, bip.length, 'balls in play'));
+    } else if (k === 'count') {
+      const h = P('H'), p = P('P');
+      out.push(meter('hitters: count known', h.filter((r) => r.t).length, h.length, 'PA'), meter('pitchers: count known', p.filter((r) => r.t).length, p.length, 'PA'));
+    } else if (k === 'pcount') {
+      const l = gp.filter((r) => ok(r.g));
+      out.push(meter('of outings have a pitch count', l.filter((r) => r.np !== null && r.np !== undefined).length, l.length, 'outings'));
+    }
+    box.replaceChildren(...out);
+  });
+
+  // Left/right: known-hand meter per selected player, L/R rows only, and a warning when unknowns could swing it
+  const lrDraw = (side, key) => (tb) => {
+    const o = typeof lrSum === 'function' ? lrSum(side, state[key]) : null;
+    const meterBox = tb.closest('.md-splitbox') && tb.closest('.md-splitbox').querySelector('.tx-cov[data-lr]');
+    if (!o) { tb.replaceChildren(); if (meterBox) meterBox.replaceChildren(); return; }
+    const L = o.L.pa, R = o.R.pa, U = o.U.pa, T = L + R + U;
+    fill(tb, [lrRow(LRLAB[side][0], o.L), lrRow(LRLAB[side][1], o.R)].filter((r) => r.pa > 0), SPLITCOLS, 'split');
+    if (!meterBox) return;
+    const pct = T ? Math.round((100 * (L + R)) / T) : 0;
+    const w = (n) => (T ? (100 * n) / T : 0).toFixed(1) + '%';
+    const lefty = side === 'H' ? 'left-handed pitchers' : 'left-handed batters';
+    const m = el('div', { class: 'tx-m ' + (pct < 50 ? 'lo' : pct < 85 ? 'mid' : '') },
+      el('div', { class: 'top' }, el('span', { class: 'pct', text: T ? pct + '%' : '—' }), el('span', { class: 'lab', text: 'hand known' }),
+        el('span', { class: 'vol', text: fmt(L + R) + ' of ' + fmt(T) + ' PA' })),
+      el('div', { class: 'bar' }, el('i', { class: 'l', style: 'width:' + w(L) }), el('i', { class: 'r', style: 'width:' + w(R) }), el('i', { class: 'u', style: 'width:' + w(U) })),
+      el('div', { class: 'key' }, el('span', { style: '--c:#7FA8FF', text: 'vs left ' + fmt(L) }), el('span', { style: '--c:#FFD54A', text: 'vs right ' + fmt(R) }), el('span', { style: '--c:rgba(255,110,110,.75)', text: 'unknown ' + fmt(U) })));
+    const notes = [m];
+    if (U && U >= L) notes.push(el('div', { class: 'tx-warn', text: 'Not reliable yet: ' + fmt(U) + ' PA with an unknown hand vs ' + fmt(L) + ' PA known to be against ' + lefty + '. If the unknowns lean either way they could flip the vs-left line, so treat it as a rough read.' }));
+    else if (U && U >= 0.5 * L) notes.push(el('div', { class: 'tx-warn', text: 'Use with care: ' + fmt(U) + ' unknown-hand PA is more than half the ' + fmt(L) + ' PA against ' + lefty + '.' }));
+    else if (L && L < 20) notes.push(el('div', { class: 'tx-ok', text: 'Small sample: only ' + fmt(L) + ' PA against ' + lefty + '.' }));
+    meterBox.replaceChildren(...notes);
+  };
+  draw('splits_hl', lrDraw('H', 'shl'));
+  draw('splits_pl', lrDraw('P', 'spl'));
+})();

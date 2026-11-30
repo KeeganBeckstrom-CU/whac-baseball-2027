@@ -521,11 +521,13 @@
   <p class="md-cap tx-split-cap">These come from play-by-play and scorer notes that cover only part of the season. How much each stat covers is under Scouting, Tendencies, Partial numbers.</p>
   <div class="md-card md-part" id="tend-hitters-p">
     <h2 class="md-h">Hitter pitch data and direction <span class="md-tag p">Partial</span></h2>
+    <div class="tx-cov" data-draw="covstrip" data-kind="hpitch" data-src="pa_log game_pit"></div>
     <p class="md-cap">FP means first pitch. Whiff is misses per swing. K looking is the share of marked strikeouts taken. Direction counts batted balls with a named direction. Errors count by the fielder who made them, and fielder's choices often have none. Hitters with at least 16 plate appearances.</p>
     <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="thp" data-sort="player">Hitter</button></th><th><button class="md-sort" data-target="thp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="thp" data-sort="pa">PA</button></th><th><button class="md-sort" data-target="thp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="thp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="thp" data-sort="p_pa">P/PA</button></th><th><button class="md-sort" data-target="thp" data-sort="fp_swing">FP swing</button></th><th><button class="md-sort" data-target="thp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="thp" data-sort="k_look">K looking</button></th><th><button class="md-sort" data-target="thp" data-sort="dir_n">With direction</button></th><th><button class="md-sort" data-target="thp" data-sort="pull">Pull</button></th><th><button class="md-sort" data-target="thp" data-sort="center">Center</button></th><th><button class="md-sort" data-target="thp" data-sort="oppo">Oppo</button></th><th><button class="md-sort" data-target="thp" data-sort="bunts">Bunts</button></th></tr></thead><tbody data-src="tendency_hit pa_log schedule" data-draw="thp"></tbody></table></div>
   </div>
   <div class="md-card md-part" id="spray">
     <h2 class="md-h">Spray chart <span class="md-tag p">Partial</span></h2>
+    <div class="tx-cov" data-draw="covstrip" data-kind="spray" data-src="pa_log game_pit"></div>
     <p class="md-cap">One hitter at a time. Zones show where the scorer placed the ball, not exact spots. The first fielder to touch it counts on ground balls, errors and double plays. In the infield, Left, Mid and Right mean through the left side, up the middle and through the right side. Sacrifices aren't at-bats, so they stay out. The filter above applies here.</p>
     <div class="md-spray-ctl">
       <select class="md-input" id="spraySel" aria-label="Choose a hitter" data-draw="spray_sel" data-src="spray pa_log"></select>
@@ -577,6 +579,7 @@
   </div>
   <div class="md-card md-part" id="pitch-counts">
     <h2 class="md-h">Pitch counts <span class="md-tag p">Partial</span></h2>
+    <div class="tx-cov" data-draw="covstrip" data-kind="pcount" data-src="pa_log game_pit"></div>
     <p class="md-cap">Only outings with a pitch count in the box score. Totals and averages leave the rest out. Per at-bat is pitches divided by batters faced in those outings.</p>
     <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="pitchct" data-sort="player">Pitcher</button></th><th><button class="md-sort" data-target="pitchct" data-sort="app">APP</button></th><th><button class="md-sort" data-target="pitchct" data-sort="listed">With a count</button></th><th><button class="md-sort" data-target="pitchct" data-sort="pitches">Pitches</button></th><th><button class="md-sort" data-target="pitchct" data-sort="p_bf">Per at-bat</button></th><th><button class="md-sort" data-target="pitchct" data-sort="np_start">Per start</button></th><th><button class="md-sort" data-target="pitchct" data-sort="max_s">Most, start</button></th><th><button class="md-sort" data-target="pitchct" data-sort="np_relief">Per relief</button></th><th><button class="md-sort" data-target="pitchct" data-sort="max_r">Most, relief</button></th></tr></thead><tbody data-src="game_pit pa_log" data-draw="pitchct"></tbody></table></div>
   </div>
@@ -598,6 +601,7 @@
   <p class="md-cap tx-split-cap">These come from play-by-play and scorer notes that cover only part of the season. How much each stat covers is under Scouting, Tendencies, Partial numbers.</p>
   <div class="md-card md-part" id="tend-pitchers-p">
     <h2 class="md-h">Pitcher pitch data <span class="md-tag p">Partial</span></h2>
+    <div class="tx-cov" data-draw="covstrip" data-kind="ppitch" data-src="pa_log game_pit"></div>
     <p class="md-cap">Strike is strikes per pitch. Pitch counts are above. Pitchers with at least 16 batters faced.</p>
     <div class="md-scroll"><table class="md-table"><thead><tr><th><button class="md-sort" data-target="tpp" data-sort="player">Pitcher</button></th><th><button class="md-sort" data-target="tpp" data-sort="status">2027 status</button></th><th><button class="md-sort" data-target="tpp" data-sort="bf">BF</button></th><th><button class="md-sort" data-target="tpp" data-sort="tracked">With pitch data</button></th><th><button class="md-sort" data-target="tpp" data-sort="cov_pct">Coverage</button></th><th><button class="md-sort" data-target="tpp" data-sort="strike">Strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="fp_strike">FP strike</button></th><th><button class="md-sort" data-target="tpp" data-sort="whiff">Whiff</button></th><th><button class="md-sort" data-target="tpp" data-sort="k_look">K looking</button></th></tr></thead><tbody data-src="tendency_pit pa_log schedule" data-draw="tpp"></tbody></table></div>
   </div>
@@ -674,12 +678,13 @@
     <h2 class="md-h">Results vs left- and right-handers <span class="md-tag p">Partial</span></h2>
     <p class="md-cap" data-draw="lr_note" data-src="lr_split">—</p>
     <div class="md-grid">
-      <div class="md-splitbox"><h3 class="md-h3">Hitters vs left- and right-handed pitchers</h3><select class="md-input" id="shSel3" aria-label="Choose a hitter" data-draw="sel_hl" data-src="lr_split roster"></select><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="lr_split" data-draw="splits_hl"></tbody></table></div></div>
-      <div class="md-splitbox"><h3 class="md-h3">Pitchers vs left- and right-handed batters</h3><select class="md-input" id="spSel3" aria-label="Choose a pitcher" data-draw="sel_pl" data-src="lr_split roster"></select><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="lr_split" data-draw="splits_pl"></tbody></table></div></div>
+      <div class="md-splitbox"><h3 class="md-h3">Hitters vs left- and right-handed pitchers</h3><select class="md-input" id="shSel3" aria-label="Choose a hitter" data-draw="sel_hl" data-src="lr_split roster"></select><div class="tx-cov" data-lr="H"></div><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="lr_split" data-draw="splits_hl"></tbody></table></div></div>
+      <div class="md-splitbox"><h3 class="md-h3">Pitchers vs left- and right-handed batters</h3><select class="md-input" id="spSel3" aria-label="Choose a pitcher" data-draw="sel_pl" data-src="lr_split roster"></select><div class="tx-cov" data-lr="P"></div><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="lr_split" data-draw="splits_pl"></tbody></table></div></div>
     </div>
   </div>
   <div class="md-card md-part" id="splits-count">
     <h2 class="md-h">Results by count <span class="md-tag p">Partial</span></h2>
+    <div class="tx-cov" data-draw="covstrip" data-kind="count" data-src="pa_log game_pit"></div>
     <p class="md-cap" data-draw="v" data-src="program_notes" data-where="id=split_p_note" data-field="detail">—</p>
     <div class="md-grid">
       <div class="md-splitbox"><h3 class="md-h3">Hitters</h3><select class="md-input" id="shSel2" aria-label="Choose a player" data-draw="sel_h" data-src="tendency_hit"></select><div class="md-scroll"><table class="md-table"><thead><tr><th>Split</th><th>PA</th><th>AB</th><th>H</th><th>XBH</th><th>HR</th><th>BB</th><th>K</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead><tbody data-src="pa_log" data-draw="splits_hp"></tbody></table></div></div>
@@ -1183,7 +1188,7 @@ document.querySelectorAll('[data-sk]').forEach((b)=>b.addEventListener('click',(
 const PICKS={sel_h:[(v)=>{state.sh=v;},['splits_h','splits_hp','sel_h']],sel_p:[(v)=>{state.sp=v;},['splits_p','splits_pp','sel_p']],sel_hl:[(v)=>{state.shl=v;},['splits_hl']],sel_pl:[(v)=>{state.spl=v;},['splits_pl']],sel_log:[(v)=>{state.logP=v;},['log','log_cap']],spray_sel:[(v)=>{view.spray=v;},['spray_cred','spray_chart','spray_foot']]};
 const pickNow=(e)=>{const s=e.target;if(!s||s.tagName!=='SELECT'||!s.dataset)return;const p=PICKS[s.dataset.draw];if(!p)return;const v=s.value;p[0](v);setTimeout(()=>{redraw(p[1]);},0);};
 document.addEventListener('input',pickNow,true);document.addEventListener('change',pickNow,true);
-const FDRAW=['margin','entry','spray_sel','spray_cred','spray_chart','spray_foot','fsum','hit','pit','ops_bars','free_bars','th','tp','thp','tpp','lineup','staff','steal_bars','runs_chart','splits_h','splits_p','splits_hp','splits_pp','log','log_cap','workload','pitchct'];
+const FDRAW=['margin','entry','covstrip','spray_sel','spray_cred','spray_chart','spray_foot','fsum','hit','pit','ops_bars','free_bars','th','tp','thp','tpp','lineup','staff','steal_bars','runs_chart','splits_h','splits_p','splits_hp','splits_pp','log','log_cap','workload','pitchct'];
 const applyF=()=>{gsCache=null;redraw(FDRAW);};
 document.querySelectorAll('#fPreset').forEach((x)=>x.addEventListener('change',()=>{F.preset=x.value;applyF();}));
 document.querySelectorAll('#fFrom').forEach((x)=>x.addEventListener('change',()=>{if(!x.value||x.validity.valid){F.from=x.value;applyF();}}));
