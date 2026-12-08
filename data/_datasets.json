@@ -1171,6 +1171,10 @@
 "title": "WHAC page notes",
 "description": "Lede, captions, tiles, notes and sources for the WHAC page."
 },
+"w_newcomers": {
+"title": "2027 WHAC newcomers",
+"description": "New names on the 2027 rosters posted so far (Aquinas, Indiana Tech, Lawrence Tech), compared with each team's 2026 roster. Checked Dec 4, 2026."
+},
 "w_players": {
 "title": "WHAC 2026 player lines",
 "description": "Every 2026 WHAC player's batting and pitching lines for all games and for WHAC regular-season games, with 2027 status."

@@ -1296,5 +1296,5 @@ draw('team_sel',(sel)=>{const order=[...TEAMS].sort((a,b)=>(a.id==='cleary'?-1:b
 const start=location.hash.slice(1);
 const startTeam=TEAMS.find((x)=>x.hash&&start.startsWith(x.hash)&&pages.some((p)=>p.id===start.slice(x.hash.length))&&tabs.every((b)=>b.dataset.tab!==start.slice(x.hash.length)||onlyFor(b,x.id)));
 if(startTeam)setTeam(startTeam.id,start.slice(startTeam.hash.length));else setTeam('cleary',pages.some((p)=>p.id===start)&&tabs.every((b)=>b.dataset.tab!==start||onlyFor(b,'cleary'))?start:'whac');
-const W20='assets/whac-v20.js';const W21='assets/whac-v21.js';fetch(W20).then((r)=>r.text()).then((code)=>{try{eval(code);}catch(e){console.error('WHAC v20 failed',e);}return fetch(W21).then((r)=>r.text()).then((c2)=>{try{eval(c2);}catch(e){console.error('WHAC v21 failed',e);}});}).catch((e)=>console.error('WHAC v20/v21 load failed',e));
+const W20='assets/whac-v20.js';const W21='assets/whac-v21.js';fetch(W20).then((r)=>r.text()).then((code)=>{try{eval(code);}catch(e){console.error('WHAC v20 failed',e);}return fetch(W21).then((r)=>r.text()).then((c2)=>{try{eval(c2);}catch(e){console.error('WHAC v21 failed',e);}return fetch('assets/whac-v22.js').then((r)=>r.text()).then((c3)=>{try{eval(c3);}catch(e){console.error('WHAC v22 failed',e);}});});}).catch((e)=>console.error('WHAC v20/v21 load failed',e));
 </script>

@@ -169,7 +169,7 @@ html.phone .og-cap dt{padding-top:4px}
   const W = document.getElementById('whac');
   const VIEWS = [
     ['season', '2026 season', ['w-tiles', 'w-stand', 'w-leaders', 'w-field', 'w-post', 'w-cmp', 'w-vs', 'w-pyth', 'w-close', 'w-hon']],
-    ['field', '2027 field', ['w-caps', 'w-retbar', 'w-ret', 'w-ser', 'w-cal', 'w-watch']],
+    ['field', '2027 field', ['w-caps', 'w-retbar', 'w-ret', 'w-ser', 'w-cal', 'w-watch', 'w-new']],
     ['recruit', 'Recruiting', ['w-rmap', 'w-rfoot', 'w-rhs', 'w-rcoll']],
   ];
   const ALWAYS = new Set(['w-teams', 'w-nonconf', 'w-meth']);
