@@ -36,43 +36,6 @@
   const fmtDate = (s) => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
   const root = $('.md'); if (!root) return;
 
-  /* ---------- 4. Data date and change log ---------- */
-  const asof = el('div', { class: 'st-asof', 'data-draw': 'st_asof' });
-  root.prepend(asof);
-  draw('st_asof', (box) => {
-    const S = rowsOf('site_status'), C = rowsOf('site_changes');
-    if (!S || !C) { box.textContent = '—'; return; }
-    const v = (k) => (S.find((r) => r.key === k) || {}).value || '';
-    const onWhac = cur === 'whac';
-    const team = onWhac ? null : TNAME();
-    const list = C.filter((r) => onWhac || r.team === 'All' || r.team === team).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    box.replaceChildren(
-      el('span', {}, 'Data as of ', el('b', { text: fmtDate(v('asof')) })),
-      el('span', { class: 'st-note', text: 'Checked for new rosters, schedules and staff ' + v('schedule') + '.' }),
-      el('details', {}, el('summary', { text: 'What changed' + (team ? ' for ' + team : '') + ' (' + list.length + ')' }),
-        list.length ? el('ul', {}, ...list.slice(0, 40).map((r) => el('li', {}, el('span', { text: fmtDate(r.date) + (onWhac && r.team !== 'All' ? ' · ' + r.team : '') }), r.text, r.url && r.url.startsWith('https://') ? el('a', { href: r.url, target: '_blank', rel: 'noopener', text: ' Source', class: 'md-link' }) : null)))
-          : el('p', { class: 'st-note', text: 'No changes logged yet.' })),
-      checkBox(team));
-  });
-
-  /* ---------- 4b. Check for updates (runs only when tapped; GitHub Actions > Check for updates) ---------- */
-  const CHECK_URL = 'https://github.com/KeeganBeckstrom-CU/whac-baseball-2027/actions/workflows/check.yml';
-  const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' hr ago' : fmtDate(iso.slice(0, 10)); };
-  function checkBox(team) {
-    const W = (rowsOf('watch_check') || [])[0];
-    const btn = el('a', { class: 'st-btn', href: CHECK_URL, target: '_blank', rel: 'noopener', text: 'Check for updates',
-      title: 'Opens GitHub: tap Run workflow. Results show here in about 2 minutes (pull to refresh).' });
-    if (!W) return el('div', { class: 'st-row' }, btn, el('span', { class: 'st-note', text: 'No check run yet. Tap, then Run workflow on GitHub.' }));
-    const rows = (W.results || []).filter((r) => !team || r.team === team);
-    const ch = rows.filter((r) => r.status === 'changed'), bad = rows.filter((r) => r.status === 'could not open');
-    const line = (r) => el('li', {}, el('span', { text: r.team + ' · ' + r.item }),
-      r.status === 'changed' ? ((r.added || []).length ? 'New: ' + r.added.slice(0, 2).join(' / ') : 'Page text changed') : r.status === 'could not open' ? 'Could not open (' + (r.error || r.http || '') + ')' : r.status,
-      ' ', el('a', { href: r.url, target: '_blank', rel: 'noopener', text: 'open' }));
-    return el('div', { style: 'flex:1 1 100%' },
-      el('div', { class: 'st-row' }, btn, el('span', { class: 'st-note', text: 'Last check ' + ago(W.ran_at) + ': ' + ch.length + ' changed' + (bad.length ? ', ' + bad.length + ' could not open' : '') + ' of ' + rows.length + ' pages' + (W.first ? ' (first check: this sets the baseline)' : '') + '.' })),
-      ch.length || bad.length ? el('ul', {}, ...ch.concat(bad).map(line)) : '');
-  }
-
   /* ---------- 5a. Print a team sheet ---------- */
   const bar = $('.md-teams');
   if (bar) {

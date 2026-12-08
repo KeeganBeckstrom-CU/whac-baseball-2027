@@ -1314,5 +1314,585 @@
 "watch_check": {
 "title": "Last update check",
 "description": "Result of the last Check for updates run (scripts/check_watch.mjs): which watched team pages changed since the check before."
+},
+"rg_hitters": {
+"title": "Rio Grande hitters",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_pitchers": {
+"title": "Rio Grande pitchers",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_schedule": {
+"title": "Rio Grande 2026 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_game_pit": {
+"title": "Rio Grande pitcher game log",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_tendency_pit": {
+"title": "Rio Grande pitcher tendencies",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_rotations": {
+"title": "Rio Grande staff",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_team_totals": {
+"title": "Rio Grande team totals",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_cleary_series": {
+"title": "Rio Grande vs Cleary since 2019",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_schedule_2027": {
+"title": "Rio Grande 2027 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_roster": {
+"title": "Rio Grande roster",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_history": {
+"title": "Rio Grande wins by season",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_program_notes": {
+"title": "Rio Grande program notes",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_ui": {
+"title": "Rio Grande page wording",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_watch": {
+"title": "Rio Grande 2027 tracker",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_recruits": {
+"title": "Rio Grande new names, 2027",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_h2h_pit": {
+"title": "Rio Grande and Cleary pitchers head to head",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"rg_h2h_bat": {
+"title": "Rio Grande and Cleary hitters head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_lr_split": {
+"title": "Rio Grande left/right splits",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_spray": {
+"title": "Rio Grande spray chart",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_map_points": {
+"title": "Rio Grande map points",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_map_shapes": {
+"title": "Rio Grande map shapes",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_box_usage": {
+"title": "Rio Grande lineup usage",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_lineups": {
+"title": "Rio Grande lineups",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_tendency_hit": {
+"title": "Rio Grande hitter tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_player_extra": {
+"title": "Rio Grande player honors",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_game_bat": {
+"title": "Rio Grande hitter game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_pa_log": {
+"title": "Rio Grande plate appearance log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_steal_log": {
+"title": "Rio Grande steals",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"rg_line_log": {
+"title": "Rio Grande runs by inning",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_hitters": {
+"title": "Great Lakes Christian hitters",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_pitchers": {
+"title": "Great Lakes Christian pitchers",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_schedule": {
+"title": "Great Lakes Christian 2026 schedule",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_game_pit": {
+"title": "Great Lakes Christian pitcher game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_tendency_pit": {
+"title": "Great Lakes Christian pitcher tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_rotations": {
+"title": "Great Lakes Christian staff",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_team_totals": {
+"title": "Great Lakes Christian team totals",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_cleary_series": {
+"title": "Great Lakes Christian vs Cleary since 2019",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_schedule_2027": {
+"title": "Great Lakes Christian 2027 schedule",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_roster": {
+"title": "Great Lakes Christian roster",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_history": {
+"title": "Great Lakes Christian wins by season",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_program_notes": {
+"title": "Great Lakes Christian program notes",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_ui": {
+"title": "Great Lakes Christian page wording",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_watch": {
+"title": "Great Lakes Christian 2027 tracker",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_recruits": {
+"title": "Great Lakes Christian new names, 2027",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"gl_h2h_pit": {
+"title": "Great Lakes Christian and Cleary pitchers head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_h2h_bat": {
+"title": "Great Lakes Christian and Cleary hitters head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_lr_split": {
+"title": "Great Lakes Christian left/right splits",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_spray": {
+"title": "Great Lakes Christian spray chart",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_map_points": {
+"title": "Great Lakes Christian map points",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_map_shapes": {
+"title": "Great Lakes Christian map shapes",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_box_usage": {
+"title": "Great Lakes Christian lineup usage",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_lineups": {
+"title": "Great Lakes Christian lineups",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_tendency_hit": {
+"title": "Great Lakes Christian hitter tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_player_extra": {
+"title": "Great Lakes Christian player honors",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_game_bat": {
+"title": "Great Lakes Christian hitter game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_pa_log": {
+"title": "Great Lakes Christian plate appearance log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_steal_log": {
+"title": "Great Lakes Christian steals",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"gl_line_log": {
+"title": "Great Lakes Christian runs by inning",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_hitters": {
+"title": "Pikeville hitters",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_pitchers": {
+"title": "Pikeville pitchers",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_schedule": {
+"title": "Pikeville 2026 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_game_pit": {
+"title": "Pikeville pitcher game log",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_tendency_pit": {
+"title": "Pikeville pitcher tendencies",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_rotations": {
+"title": "Pikeville staff",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_team_totals": {
+"title": "Pikeville team totals",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_cleary_series": {
+"title": "Pikeville vs Cleary since 2019",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_schedule_2027": {
+"title": "Pikeville 2027 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_roster": {
+"title": "Pikeville roster",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_history": {
+"title": "Pikeville wins by season",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_program_notes": {
+"title": "Pikeville program notes",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_ui": {
+"title": "Pikeville page wording",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_watch": {
+"title": "Pikeville 2027 tracker",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"pk_recruits": {
+"title": "Pikeville new names, 2027",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_h2h_pit": {
+"title": "Pikeville and Cleary pitchers head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_h2h_bat": {
+"title": "Pikeville and Cleary hitters head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_lr_split": {
+"title": "Pikeville left/right splits",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_spray": {
+"title": "Pikeville spray chart",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_map_points": {
+"title": "Pikeville map points",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_map_shapes": {
+"title": "Pikeville map shapes",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_box_usage": {
+"title": "Pikeville lineup usage",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_lineups": {
+"title": "Pikeville lineups",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_tendency_hit": {
+"title": "Pikeville hitter tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_player_extra": {
+"title": "Pikeville player honors",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_game_bat": {
+"title": "Pikeville hitter game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_pa_log": {
+"title": "Pikeville plate appearance log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_steal_log": {
+"title": "Pikeville steals",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"pk_line_log": {
+"title": "Pikeville runs by inning",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_hitters": {
+"title": "Lindsey Wilson hitters",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_pitchers": {
+"title": "Lindsey Wilson pitchers",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_schedule": {
+"title": "Lindsey Wilson 2026 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_game_pit": {
+"title": "Lindsey Wilson pitcher game log",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_tendency_pit": {
+"title": "Lindsey Wilson pitcher tendencies",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_rotations": {
+"title": "Lindsey Wilson staff",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_team_totals": {
+"title": "Lindsey Wilson team totals",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_cleary_series": {
+"title": "Lindsey Wilson vs Cleary since 2019",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_schedule_2027": {
+"title": "Lindsey Wilson 2027 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_roster": {
+"title": "Lindsey Wilson roster",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_history": {
+"title": "Lindsey Wilson wins by season",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_program_notes": {
+"title": "Lindsey Wilson program notes",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_ui": {
+"title": "Lindsey Wilson page wording",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_watch": {
+"title": "Lindsey Wilson 2027 tracker",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"lw_recruits": {
+"title": "Lindsey Wilson new names, 2027",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_h2h_pit": {
+"title": "Lindsey Wilson and Cleary pitchers head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_h2h_bat": {
+"title": "Lindsey Wilson and Cleary hitters head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_lr_split": {
+"title": "Lindsey Wilson left/right splits",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_spray": {
+"title": "Lindsey Wilson spray chart",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_map_points": {
+"title": "Lindsey Wilson map points",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_map_shapes": {
+"title": "Lindsey Wilson map shapes",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_box_usage": {
+"title": "Lindsey Wilson lineup usage",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_lineups": {
+"title": "Lindsey Wilson lineups",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_tendency_hit": {
+"title": "Lindsey Wilson hitter tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_player_extra": {
+"title": "Lindsey Wilson player honors",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_game_bat": {
+"title": "Lindsey Wilson hitter game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_pa_log": {
+"title": "Lindsey Wilson plate appearance log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_steal_log": {
+"title": "Lindsey Wilson steals",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"lw_line_log": {
+"title": "Lindsey Wilson runs by inning",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_hitters": {
+"title": "Midway hitters",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_pitchers": {
+"title": "Midway pitchers",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_schedule": {
+"title": "Midway 2026 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_game_pit": {
+"title": "Midway pitcher game log",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_tendency_pit": {
+"title": "Midway pitcher tendencies",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_rotations": {
+"title": "Midway staff",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_team_totals": {
+"title": "Midway team totals",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_cleary_series": {
+"title": "Midway vs Cleary since 2019",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_schedule_2027": {
+"title": "Midway 2027 schedule",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_roster": {
+"title": "Midway roster",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_history": {
+"title": "Midway wins by season",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_program_notes": {
+"title": "Midway program notes",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_ui": {
+"title": "Midway page wording",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_watch": {
+"title": "Midway 2027 tracker",
+"description": "Copied from the WHAC preview dashboard, where each source is listed on the team's Gaps and sources tab."
+},
+"mw_recruits": {
+"title": "Midway new names, 2027",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_h2h_pit": {
+"title": "Midway and Cleary pitchers head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_h2h_bat": {
+"title": "Midway and Cleary hitters head to head",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_lr_split": {
+"title": "Midway left/right splits",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_spray": {
+"title": "Midway spray chart",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_map_points": {
+"title": "Midway map points",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_map_shapes": {
+"title": "Midway map shapes",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_box_usage": {
+"title": "Midway lineup usage",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_lineups": {
+"title": "Midway lineups",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_tendency_hit": {
+"title": "Midway hitter tendencies",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_player_extra": {
+"title": "Midway player honors",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_game_bat": {
+"title": "Midway hitter game log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_pa_log": {
+"title": "Midway plate appearance log",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_steal_log": {
+"title": "Midway steals",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
+},
+"mw_line_log": {
+"title": "Midway runs by inning",
+"description": "Copied from the WHAC preview dashboard. Empty until a public source posts this."
 }
 }

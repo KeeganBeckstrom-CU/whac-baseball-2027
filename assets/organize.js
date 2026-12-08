@@ -172,7 +172,7 @@ html.phone .og-cap dt{padding-top:4px}
     ['field', '2027 field', ['w-caps', 'w-retbar', 'w-ret', 'w-ser', 'w-cal', 'w-watch']],
     ['recruit', 'Recruiting', ['w-rmap', 'w-rfoot', 'w-rhs', 'w-rcoll']],
   ];
-  const ALWAYS = new Set(['w-teams', 'w-meth']);
+  const ALWAYS = new Set(['w-teams', 'w-nonconf', 'w-meth']);
   const VKEY = 'whac-home-view';
   let view = VIEWS.some(([k]) => k === store.get(VKEY)) ? store.get(VKEY) : 'season';
   const idOf = (c) => c.id || (c.classList && (c.classList.contains('r3-tiles') || c.classList.contains('md-tiles')) ? 'w-tiles' : '');
@@ -183,6 +183,9 @@ html.phone .og-cap dt{padding-top:4px}
     // team logo grid first, then the 2026 highlight tiles
     const grid = document.getElementById('w-teams'), tiles = W.querySelector(':scope > .r3-tiles, :scope > .md-tiles');
     if (grid && tiles && (tiles.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING)) grid.after(tiles);
+    // non-conference opponents sit right under the WHAC team grid
+    const nc = document.getElementById('w-nonconf');
+    if (grid && nc && grid.nextElementSibling !== nc) grid.after(nc);
     [...W.children].forEach((c) => {
       const id = idOf(c);
       if (!id || ALWAYS.has(id)) return;

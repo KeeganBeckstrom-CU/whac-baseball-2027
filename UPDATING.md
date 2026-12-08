@@ -3,13 +3,12 @@
 This site is static. Every number it shows comes from a JSON file in `data/`.
 `data/_datasets.json` lists every dataset with a short description of where it comes from.
 
-## Check for updates (the button)
+## Check for updates
 
-There is no scheduled job. The **Check for updates** button at the top of every page opens
-GitHub > Actions > *Check for updates*; tap **Run workflow**. In about 2 minutes `scripts/check_watch.mjs` has opened every
-roster, schedule, staff and news page in the watch files and written `data/watch_check.json`, which the site shows
-under the button: which pages changed since the last check, with the new lines and a link. The first run only sets
-the baseline. The check never edits team data.
+There is no scheduled job and no button on the site (the box at the top of every page was removed on 2026-12-08).
+To run a check, open GitHub > Actions > *Check for updates* and tap **Run workflow**. In about 2 minutes
+`scripts/check_watch.mjs` has opened every roster, schedule, staff and news page in the watch files and written
+`data/watch_check.json`: which pages changed since the last check, with the new lines and a link. The check never edits team data.
 
 ## Updating the data after a check
 
@@ -32,6 +31,9 @@ When the check shows a changed page, ask Claude to update the site from it, foll
 | Aquinas | `a_` | Lawrence Tech | `lt_` |
 | Cornerstone | `cu_` | Defiance | `df_` |
 | Indiana Tech | `it_` | Rochester Christian | `rc_` |
+
+Non-conference opponents on Cleary's 2027 schedule (copied from the WHAC preview dashboard, not part of the WHAC check):
+Rio Grande `rg_`, Great Lakes Christian `gl_`, Pikeville `pk_`, Lindsey Wilson `lw_`, Midway `mw_`.
 
 ## What to check each run
 
